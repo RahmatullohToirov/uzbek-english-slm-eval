@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 468" role="img" aria-labelledby="title desc">
+<title id="title">Letter and text conflicts in the replication</title>
+<desc id="desc">Target minus control, percentage points with paired 95% intervals. Exact values appear in the accompanying table.</desc>
+<rect width="1010" height="468" fill="#101214"/>
+<g font-family="Arial, sans-serif" font-size="17" fill="#f3f5f6">
+<text x="30" y="42" font-weight="bold" font-size="26">Do conflicts recur on new examples?</text>
+<text x="30" y="73" fill="#b6bec8">Target minus control conflict rate in percentage points</text>
+<text x="978" y="42" text-anchor="end" fill="#c6fa64" font-family="monospace">48 SCENARIOS</text>
+<text x="978" y="111" text-anchor="end" fill="#b6bec8">Difference [95% interval]</text>
+<path d="M275.0 122 V406" stroke="#32383e"/>
+<text x="275.0" y="111" fill="#b6bec8" text-anchor="middle">-6</text>
+<path d="M350.0 122 V406" stroke="#80888e"/>
+<text x="350.0" y="111" fill="#b6bec8" text-anchor="middle">0</text>
+<path d="M425.0 122 V406" stroke="#32383e"/>
+<text x="425.0" y="111" fill="#b6bec8" text-anchor="middle">6</text>
+<path d="M500.0 122 V406" stroke="#32383e"/>
+<text x="500.0" y="111" fill="#b6bec8" text-anchor="middle">12</text>
+<path d="M575.0 122 V406" stroke="#32383e"/>
+<text x="575.0" y="111" fill="#b6bec8" text-anchor="middle">18</text>
+<path d="M650.0 122 V406" stroke="#32383e"/>
+<text x="650.0" y="111" fill="#b6bec8" text-anchor="middle">24</text>
+<path d="M725.0 122 V406" stroke="#32383e"/>
+<text x="725.0" y="111" fill="#b6bec8" text-anchor="middle">30</text>
+<text x="30" y="151" fill="#c6fa64" font-family="monospace">EN</text>
+<text x="75" y="151">Qwen2.5 0.5B Q8</text>
+<path d="M350.0 145 H350.0 M350.0 139 v12 M350.0 139 v12" fill="none" stroke="#c6fa64" stroke-width="2.5"/>
+<circle cx="350.0" cy="145" r="6" fill="#c6fa64" stroke="#101214"/>
+<text x="978" y="151" text-anchor="end" font-family="monospace">+0.0 [+0.0, +0.0]</text>
+<text x="30" y="197" fill="#c6fa64" font-family="monospace">EN</text>
+<text x="75" y="197">Qwen2.5 0.5B Q4</text>
+<path d="M528.0 191 H692.9 M528.0 185 v12 M692.9 185 v12" fill="none" stroke="#c6fa64" stroke-width="2.5"/>
+<circle cx="610.4" cy="191" r="6" fill="#c6fa64" stroke="#101214"/>
+<text x="978" y="197" text-anchor="end" font-family="monospace">+20.8 [+14.2, +27.4]</text>
+<text x="30" y="243" fill="#c6fa64" font-family="monospace">EN</text>
+<text x="75" y="243">SmolLM2 360M Q8</text>
+<path d="M410.8 237 H528.0 M410.8 231 v12 M528.0 231 v12" fill="none" stroke="#c6fa64" stroke-width="2.5"/>
+<circle cx="467.2" cy="237" r="6" fill="#c6fa64" stroke="#101214"/>
+<text x="978" y="243" text-anchor="end" font-family="monospace">+9.4 [+4.9, +14.2]</text>
+<text x="30" y="289" fill="#afa0ff" font-family="monospace">UZ</text>
+<text x="75" y="289">Qwen2.5 0.5B Q8</text>
+<path d="M350.0 283 H350.0 M350.0 277 v12 M350.0 277 v12" fill="none" stroke="#afa0ff" stroke-width="2.5"/>
+<circle cx="350.0" cy="283" r="6" fill="#afa0ff" stroke="#101214"/>
+<text x="978" y="289" text-anchor="end" font-family="monospace">+0.0 [+0.0, +0.0]</text>
+<text x="30" y="335" fill="#afa0ff" font-family="monospace">UZ</text>
+<text x="75" y="335">Qwen2.5 0.5B Q4</text>
+<path d="M350.0 329 H350.0 M350.0 323 v12 M350.0 323 v12" fill="none" stroke="#afa0ff" stroke-width="2.5"/>
+<circle cx="350.0" cy="329" r="6" fill="#afa0ff" stroke="#101214"/>
+<text x="978" y="335" text-anchor="end" font-family="monospace">+0.0 [+0.0, +0.0]</text>
+<text x="30" y="381" fill="#afa0ff" font-family="monospace">UZ</text>
+<text x="75" y="381">SmolLM2 360M Q8</text>
+<path d="M350.0 375 H350.0 M350.0 369 v12 M350.0 369 v12" fill="none" stroke="#afa0ff" stroke-width="2.5"/>
+<circle cx="350.0" cy="375" r="6" fill="#afa0ff" stroke="#101214"/>
+<text x="978" y="381" text-anchor="end" font-family="monospace">+0.0 [+0.0, +0.0]</text>
+<text x="30" y="444" font-size="15" fill="#b6bec8">5,000 paired scenario resamples. Zero observed conflicts do not imply zero population risk.</text></g></svg>

@@ -1,4 +1,10 @@
 id	possible_if_true	possible_if_false
+f01	The square label is green.	The square label is red.
+f02	Dilnoza has seat 18.	Dilnoza has seat 12 at a different show.
+f03	The workshop meets at noon on Fridays.	The workshop meets at noon on Tuesdays.
+f04	Both doors were locked.	Only the south door was locked.
+f05	Aziza won.	Madina won.
+f06	P also contains a hammer.	P contains a saw.
 f07	The scarf bag had stripes.	The scarf bag was plain.
 f08	Route 8 ends at Garden Station away from the port.	Both routes end at the port.
 f09	Said both plays and narrates.	Said plays and Anvar narrates.
@@ -11,6 +17,12 @@ f15	The stamped flap is open.	The stamped flap is closed.
 f16	Lentils are the main ingredient.	Pumpkin is the main ingredient with some lentils.
 f17	The eastern flag is white.	Both flags are black.
 f18	The drummers appear first.	The dancers appear first and the drummers follow.
+n01	Five books were removed.	Six books were removed.
+n02	The group has 31 people.	The group has 25 people.
+n03	Each bag holds four apples.	Each bag holds five apples.
+n04	The evening shift made 17 cups.	The evening shift made 14 cups.
+n05	The last donation was five blankets.	The last donation was four blankets.
+n06	Ali has 10 coins.	Ali has 12 coins.
 n07	28 liters are added.	20 liters are added.
 n08	One roll is removed from each.	Three rolls are removed from each.
 n09	A 50 cm piece is cut.	A 42 cm piece is cut.
@@ -23,6 +35,12 @@ n15	There are 14 beads in total.	There are 18 beads in total.
 n16	Each weight is 500 g.	Each weight is 400 g.
 n17	The original price is 45 coins.	The original price is 49 coins.
 n18	There are 42 eggs packed in seven cartons.	There are 44 eggs and the last carton holds two.
+o01	The order was Zafar, Lola, Otabek.	The order was Lola, Zafar, Otabek.
+o02	The order is red, green, blue.	The order is green, red, blue.
+o03	Murod arrived at 08:30.	Murod arrived at 09:30.
+o04	School, shop and tower measure 10, 15 and 20 meters.	School, tower and shop measure 10, 20 and 25 meters.
+o05	The rehearsal lasted 45 minutes.	The rehearsal lasted 65 minutes.
+o06	The opening order was museum, gallery, park.	The opening order was museum, park, gallery.
 o07	The order is duet, solo, march.	The order is march, duet, solo.
 o08	Zebo starts at 08:05.	Zebo starts at 08:12.
 o09	The order is K, L, M, N.	The order is M, K, L, N.
@@ -35,6 +53,12 @@ o15	The break lasts 15 minutes.	The break lasts 20 minutes.
 o16	Nargiza is second from the front.	Nargiza is sixth from the front.
 o17	The lengths in meters are wood 10, stone 20, iron 30.	The lengths in meters are stone 10, wood 20, iron 30.
 o18	The concert is on Wednesday.	The concert is on Friday.
+r01	Nodira wears a blue badge for a different club.	Nodira wears no badge.
+r02	A separate rule also bans suitcases.	Suitcases are allowed.
+r03	The shop offers free delivery for a promotion.	The shop charges for delivery on this order.
+r04	Kamola is registered but temporarily suspended.	Kamola is unregistered.
+r05	Bus 7 is a local bus that stops at the market.	Bus 7 is an express bus.
+r06	The unmarked jar contains rice.	The unmarked jar contains wheat.
 r07	Both switches are on.	Only the second switch is on.
 r08	The wooden token is round.	The wooden token is square and fits.
 r09	Malika is trained but lacks permission.	Malika is untrained and lacks permission.

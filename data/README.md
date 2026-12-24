@@ -1,44 +1,61 @@
-# Dataset card · Paired evidence pilot
+# Dataset card · Paired evidence in English and Uzbek
 
-[scenarios.tsv](scenarios.tsv) contains 24 original fictional scenarios. Each has an English and an Uzbek Latin row. The 48 rows each give rise to three cases. There are 72 distinct claim–evidence pairs per language, including 24 of each label. The underlying unit of comparison is the scenario.
+[Browse and filter](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#dataset) · [Download JSONL](https://raw.githubusercontent.com/RahmatullohToirov/uzbek-english-slm-eval/main/data/paired.jsonl) · [Review guide](review.md) · [License](../LICENSE)
 
-## Example · n02
+The dataset contains 72 original fictional scenarios about everyday objects, quantities, event ordering and rules. Each has a fixed claim, two translations and three alternative versions of the evidence. The task is to decide whether a single version supports the claim, refutes it or leaves it unresolved.
 
-A small hall has 30 seats. The claim says that the group is larger than the seating capacity.
+| Cohort | Scenario groups | Per skill | Source rows | English cases | Uzbek cases | Cases per language and label |
+|---|---:|---:|---:|---:|---:|---:|
+| [Pilot](scenarios.tsv) | 24 | 6 | 48 | 72 | 72 | 24 |
+| [Replication](replication.tsv) | 48 | 12 | 96 | 144 | 144 | 48 |
+| Total | 72 | 18 | 144 | 216 | 216 | 72 |
 
-| Evidence | Uzbek evidence | Expected judgment |
-|---|---|---|
-| The group has 31 people. | Guruhda 31 kishi bor. | Supported |
-| The group has 30 people. | Guruhda 30 kishi bor. | Refuted |
-| The group has at least 25 people. | Guruhda kamida 25 kishi bor. | Unknown |
+These are evaluation cohorts. The pilot informed the new [replication plan](../experiments/replication-plan.md). The 48 additional scenarios were fixed before any replication outputs were collected. Both cohorts are now public. Neither is a private test set. No training or model tuning is included.
 
-In the last case both 25 and 31 satisfy the evidence. The claim has different truth values in those two possible worlds. This distinction matters when assessing whether a model can recognize insufficient information.
+## One claim, three possible conclusions
 
-## Structure
+[Scenario n09](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#n09/en/unknown/smol-q8/CAB/1) starts with a 90 cm ribbon. One piece is cut off. The fixed claim says that less than half the ribbon remains.
 
-| Column | Meaning |
-|---|---|
-| `id` | Shared scenario ID. Treat all variants and translations as one group. |
-| `skill` | One of lookup, quantity, order or rules. Six scenarios each. |
-| `language` | `en` or `uz`. |
-| `context` | Fixed first part of the evidence. |
-| `supported` | Continuation that makes the claim follow. |
-| `refuted` | Continuation that makes the opposite follow. |
-| `unknown` | Continuation compatible with either answer. |
-| `claim` | Fixed statement to judge. |
+| Evidence continuation | Uzbek translation | Label | Reason |
+|---|---|---|---|
+| The piece is 46 cm long. | Boʻlakning uzunligi 46 sm. | supported | 44 cm remain. |
+| The piece is 45 cm long. | Boʻlakning uzunligi 45 sm. | refuted | Exactly half remains. |
+| The piece is longer than 40 cm. | Boʻlakning uzunligi 40 sm dan ortiq. | unknown | Cutting 50 cm leaves 40 cm. Cutting 42 cm leaves 48 cm. |
 
-The [loader](../evaluation/tasks.py) joins the context with **one** continuation. The model receives the instructions, the resulting facts, one claim and three answer options. It never receives the file header, the ID, the other variants, the gold label or the paired translation. Never concatenate the entire row into a model prompt.
+Each unresolved case has two [possible situations](witnesses.tsv) in English. Both fit its evidence, and the claim changes truth value between them. They are proposed explanations for reviewers. The model never sees these examples.
 
-## Annotation assumptions
+## Use the data
 
-- Named people and objects are distinct. Numbers and times are exact unless a bound is explicit. Time comparisons concern the same day.
-- “Only” expresses a necessary condition. A rule saying that choir members wear a badge does not tell us whether nonmembers wear one.
-- A missing fact alone gives no grounds to declare a claim false. Simple arithmetic and ordinary meanings of words are allowed. Outside knowledge about real people and institutions is unnecessary.
+[paired.jsonl](paired.jsonl) contains one UTF-8 object per case. The unique key is `(scenario_id, language, label)`. The `premise` field holds the full evidence. The `hypothesis` is the claim. `split` identifies the cohort, `skill` the reasoning type and `language` either `en` or `uz`. To evaluate a model, send only the premise and hypothesis plus the task instructions and answer choices. Keep the label and all grouping fields out of the prompt.
 
-## Provenance and limitations
+```python
+import json
+from pathlib import Path
 
-The examples, translations and proposed labels were drafted with AI assistance for this pilot. They have no independent bilingual review yet. No personal data or model-generated continuations from the evaluated checkpoints were collected. The data are released under the repository's [MIT license](../LICENSE).
+path = Path("data/paired.jsonl")
+rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+uz = [row for row in rows if row["language"] == "uz" and row["split"] == "replication"]
+assert len(uz) == 144
+print(uz[0]["premise"], uz[0]["hypothesis"], sep="\n")
+```
 
-These short, synthetic examples may reward literal overlap, negation cues and repeated wording. Natural language can also admit unintended readings. Inference uses Uzbek Latin and English only. There is no held-out split, no claim of corpus-wide language coverage and no evidence about open-ended hallucinations. The model can choose only from the supplied answers in this evaluation.
+The source tables have one row per scenario and language. The [loader](../evaluation/tasks.py) joins `context` with exactly one of `supported`, `refuted` or `unknown`, and uses `claim` unchanged. `id` corresponds to `scenario_id`. Each row produces three cases. The JSONL contains no predictions. Model outputs live in [pilot decisions](../experiments/responses/decisions.tsv) and [replication decisions](../experiments/replication/decisions.tsv).
 
-When reporting a correction, include the ID, language and the alternate interpretation. For an unknown case, give two interpretations consistent with the facts that lead to opposite conclusions. Re-run all affected measurements when a prompt changes. If creating a split, keep every translation and continuation for a scenario together.
+Rebuild the portable file from the repository root with Python 3.11 or later.
+
+```bash
+python3 -m evaluation.corpus
+cmp data/paired.jsonl reproduced/paired.jsonl
+```
+
+The export checks coverage, skill and label balance, distinct premises, stable claims, split overlap and witness coverage. Duplicate checks normalize case, apostrophes, whitespace and Unicode. They cannot detect paraphrases or establish translation equivalence.
+
+## Interpretation and limitations
+
+- Each scenario has six related cases. Keep all six together when splitting, sampling or bootstrapping. Splitting randomly by row can leak a claim or its translation.
+- The four skills are lookup, quantity, order and rules. People and objects named differently are distinct. Treat numbers and times as exact unless a bound is explicit. Times refer to the same day. Count all stated changes and assume no additional changes in arithmetic stories.
+- Interpret “only” as a necessary condition. A rule that choir members wear a badge leaves open whether nonmembers wear one. A missing fact alone is insufficient to declare a claim false.
+- The examples, Latin-script Uzbek translations, provisional labels and witness pairs were drafted with AI assistance. No independent bilingual review has been completed. The [review workflow](review.md) supports collecting it separately.
+- Synthetic examples can reward overlap, negation cues or recurring story structures. These scores describe the supplied tasks and prompts. They cannot establish general language proficiency or performance on unrestricted text generation.
+
+The original dataset is released under the [MIT license](../LICENSE). Report the cohort, repository revision, scoring protocol and model checkpoint when publishing results. [Citation metadata](../CITATION.cff) is included.

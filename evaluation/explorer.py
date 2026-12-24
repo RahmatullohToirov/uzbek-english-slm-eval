@@ -6,11 +6,15 @@ import math
 from pathlib import Path
 
 from .budget import MODEL, compare
+from .contrast import CONFIGS as PILOT, candidate_mass
+from .corpus import witnesses
 from .layouts import LAYOUTS
+from .replicate import CONFIGS, DATA, STUDY as REPLICATION, TARGETS
+from .replication import check, first_piece, contrasts
 from .report import NAMES
 from .responses import STUDY as GENERATIONS, load_runs as response_runs, read_json
 from .study import STUDY, load_runs
-from .tasks import INSTRUCTIONS, LABELS, OPTIONS, ORDERS, ROOT
+from .tasks import INSTRUCTIONS, LABELS, LETTERS, OPTIONS, ORDERS, ROOT, cases
 
 
 def percentages(scores):
@@ -28,6 +32,45 @@ def reply_fields(reply):
         reply.detail,
         reply.expanded,
     ]
+
+
+def new_results(questions, outputs):
+    items = cases(DATA)
+    runs = {}
+    for name, model in outputs.items():
+        raw = read_json(REPLICATION / "raw" / f"{name}.json")
+        replies = check(raw, name, items)
+        runs[name] = replies
+        rows = {tuple(row["key"]): row for row in raw["rows"]}
+        for c in items:
+            key = "/".join(c.key)
+            questions[key] = [c.skill, c.facts, c.claim]
+            views, texts = [], []
+            for rotation, layout in CONFIGS:
+                k = (*c.key, rotation, layout)
+                d, row = replies[k], rows[k]
+                order = ORDERS[rotation]
+                letter = layout[order.index(d.candidate)] if d.candidate else "tie"
+                scores = [
+                    row["logits"][LETTERS.index(layout[order.index(label)])]
+                    for label in LABELS
+                ]
+                views.append(
+                    [
+                        letter,
+                        first_piece(raw, row),
+                        round(100 * candidate_mass(row), 7),
+                        *percentages(scores),
+                    ]
+                )
+                texts.append(reply_fields(d))
+            model[key] = {"views": views, "replies": texts}
+    return {
+        f"{model}/{lang}": dict(
+            target=d.targets, control=d.controls, n=d.n, interval=d.bounds
+        )
+        for (model, lang), d in contrasts(runs).items()
+    }
 
 
 def build(runs):
@@ -66,7 +109,14 @@ def build(runs):
                 ],
                 "votes": [result.original, result.crossed, result.calibrated],
             }
+    pilot_ids = sorted({key.split("/")[0] for key in questions})
+    contrasts_by_language = new_results(questions, outputs)
     return {
+        "pilotIDs": pilot_ids,
+        "grids": {"pilot": PILOT, "replication": CONFIGS},
+        "targets": TARGETS,
+        "witnesses": witnesses(),
+        "contrasts": contrasts_by_language,
         "extended": extended,
         "instructions": INSTRUCTIONS,
         "labels": LABELS,

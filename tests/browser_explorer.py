@@ -1,6 +1,7 @@
 """Exercise the published or offline atlas and direct links at several widths."""
 
 import argparse
+import json
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -10,6 +11,75 @@ LOCAL = (Path(__file__).resolve().parents[1] / "docs/index.html").as_uri()
 
 def fits(page):
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
+
+
+def replication(page):
+    expect(page.locator("#split")).to_have_value("replication")
+    expect(page.locator(".tile")).to_have_count(1152)
+    expect(page.locator(".tile.conflict")).to_have_count(27)
+    expect(page.locator("#contrast")).to_contain_text("27 / 288")
+    page.locator("#contrast a").first.click()
+    expect(page.locator("#verbatim")).to_have_text('"A. True"')
+    expect(page.locator("#matrix button")).to_have_count(4)
+    expect(page.locator("#condition")).to_contain_text("Target arrangement")
+    page.locator("#matrix button").nth(1).click()
+    expect(page.locator("#condition")).to_contain_text("Control arrangement")
+    expect(page.locator("#split")).to_have_value("replication")
+    expect(page.locator("#matrix button").nth(1)).to_have_attribute(
+        "aria-pressed", "true"
+    )
+    page.select_option("#scenario", "n09")
+    page.select_option("#variants", "unknown")
+    page.locator("#witness summary").click()
+    expect(page.locator("#worlds")).to_contain_text("50 cm")
+    expect(page.locator("#worlds")).to_contain_text("42 cm")
+    page.select_option("#lang", "uz")
+    expect(page.locator("#claim")).to_contain_text("Tasmaning")
+    fits(page)
+    page.locator("#dataset-link").click()
+    expect(page.locator("#result-count")).to_contain_text("432 cases")
+    if page.viewport_size["width"] == 1360:
+        with page.expect_download() as full:
+            page.locator("#export").click()
+        exported = full.value.path().read_text(encoding="utf-8").splitlines()
+        saved = (
+            (Path(__file__).resolve().parents[1] / "data/paired.jsonl")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        )
+        assert list(map(json.loads, exported)) == list(map(json.loads, saved))
+    page.select_option("#cohort", "replication")
+    page.select_option("#skill", "quantity")
+    expect(page.locator(".scenario")).to_have_count(12)
+    page.fill("#search", "n09")
+    expect(page.locator(".scenario")).to_have_count(1)
+    page.locator(".scenario summary").first.click()
+    expect(page.locator(".evidence a")).to_have_count(6)
+    expect(page.locator(".alternatives")).to_contain_text("50 cm")
+    with page.expect_download() as pending:
+        page.locator("#export").click()
+    rows = [
+        json.loads(s)
+        for s in pending.value.path().read_text(encoding="utf-8").splitlines()
+    ]
+    assert len(rows) == 6
+    assert {r["scenario_id"] for r in rows} == {"n09"}
+    assert {r["language"] for r in rows} == {"uz", "en"}
+    assert {r["label"] for r in rows} == {"supported", "refuted", "unknown"}
+    page.fill("#search", "no matches for this query")
+    expect(page.locator("#export")).to_be_disabled()
+    page.locator("#clear").click()
+    page.fill("#search", "o'rindiq")
+    expect(page.locator("#result-count")).not_to_contain_text("0 scenarios")
+    page.fill("#search", "n09")
+    page.locator(".scenario summary").click()
+    page.locator(".evidence a").last.click()
+    expect(page.locator("#scenario")).to_have_value("n09")
+    expect(page.locator("#lang")).to_have_value("uz")
+    page.locator("#overview-link").click()
+    page.select_option("#split", "pilot")
+    expect(page.locator("#effects")).to_be_hidden()
+    fits(page)
 
 
 def check(page, url, width):
@@ -25,6 +95,7 @@ def check(page, url, width):
         assert all(req.startswith("file:") for req in requests)
     requests.clear()
     fits(page)
+    replication(page)
     expect(page.locator(".tile")).to_have_count(1296)
     expect(page.locator(".tile.echo")).to_have_count(467)
     expect(page.locator(".tile.conflict")).to_have_count(18)
@@ -78,7 +149,7 @@ def check(page, url, width):
     expect(page.locator("#verdict")).to_contain_text("Supported")
     page.locator("#matrix button").nth(2).click()
     expect(page.locator("#verdict")).to_contain_text("Refuted")
-    assert not requests, requests
+    assert not [r for r in requests if not r.startswith("blob:")], requests
     page.locator("#overview-link").click()
     expect(page.locator("#metric")).to_have_value("forced")
     page.locator("#inspect-link").click()

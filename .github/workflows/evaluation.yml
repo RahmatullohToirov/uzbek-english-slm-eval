@@ -37,6 +37,10 @@ jobs:
           python -m evaluation.responses --output reproduced/responses
           python -m evaluation.budget --output reproduced/responses
           diff -ru --exclude=raw experiments/responses reproduced/responses
+          python -m evaluation.corpus --output reproduced/paired.jsonl
+          cmp data/paired.jsonl reproduced/paired.jsonl
+          python -m evaluation.replication --output reproduced/replication
+          diff -ru --exclude=raw experiments/replication reproduced/replication
           python -m evaluation.explorer --output reproduced/data.js
           cmp docs/data.js reproduced/data.js
       - name: Check style

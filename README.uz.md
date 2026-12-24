@@ -1,14 +1,34 @@
 # Kichik til modellarini oʻzbek va ingliz tillarida baholash
 
-[Javoblar atlasi](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [English](README.md) · [Maʼlumotlar](data/scenarios.tsv) · [Natijalar](experiments/responses/summary.md) · [Har bir javob](experiments/responses/decisions.tsv)
+[Javoblar atlasi](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [English](README.md) · [Misollarni koʻrish](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#dataset) · [JSONL](data/paired.jsonl) · [Yangi natijalar](experiments/replication/summary.md)
 
-**Modeldan faqat bitta harf bilan javob berish soʻralsa, u nima yozadi?** SmolLM2 ingliz tilidagi 648 ta javobning barchasini A, B yoki C bilan boshladi. Ammo atigi 100 ta javob birgina harfdan iborat edi. SmolLM2 modelining 18 ta va Qwen Q4 modelining 24 ta javobida harf va unga qoʻshib yozilgan matn turli variantlarni bildirgan. Bu 42 ta javobning barchasida model `A. True` deb yozgan, holbuki A varianti “Maʼlumot yetarli emas” degan maʼnoni anglatgan.
+**Model `A. True` deb javob bersa-yu, A varianti “Maʼlumot yetarli emas” degan maʼnoni anglatsa, javobni qanday baholash kerak?** Dastlabki tajribada javob harfi va matni oʻrtasida shunday ziddiyatni kuzatdik. Bu holat boshqa misollarda ham uchrashini tekshirish uchun 48 ta yangi vaziyat tuzdik.
 
 [![SmolLM2 modelining inglizcha va oʻzbekcha javoblari](experiments/atlas.png)](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/)
 
-## Modelning javobini qanday baholaymiz?
+Toʻplamda **72 ta vaziyat va 432 ta misol** bor. Har bir vaziyat ikki tilda berilgan. Har bir tilda fikr oʻzgarmaydi, unga oid dalil esa uch xil boʻladi. Uchta model konfiguratsiyasidan jami 7 344 ta javob olindi. Bundan tashqari, 108 ta soʻrovda javob uzunligi chegarasi oshirib koʻrildi.
 
-24 ta vaziyat, har biriga uch xil dalil, ikki til va javob variantlarining toʻqqiz xil tartibi birgalikda 1 296 ta soʻrovni tashkil qiladi. Uchta model konfiguratsiyasidan jami 3 888 ta javob olindi. Har bir katakni tanlab, soʻrovni, javobni va birinchi token uchun berilgan ballarni koʻrish mumkin.
+| Tajriba | Vaziyatlar | Misollar | Variantlar tartibi soni | Javoblar |
+|---|---:|---:|---:|---:|
+| [Dastlabki](data/scenarios.tsv) | 24 | 144 | 9 | 3 888 |
+| [Takroriy](data/replication.tsv) | 48 | 288 | 4 | 3 456 |
+
+## Yangi misollarda ham ziddiyat kuzatildimi?
+
+[Tajriba rejasi](experiments/replication-plan.md) modellarni ishga tushirishdan oldin belgilandi. Har bir modelga ingliz tilida A varianti “Maʼlumot yetarli emas” degan maʼnoni anglatadigan 288 ta soʻrov berildi. Taqqoslash uchun yana 288 ta soʻrovda A varianti “Toʻgʻri” yoki “Notoʻgʻri” maʼnosini anglatdi.
+
+- [SmolLM2 Q8](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f08/en/supported/smol-q8/CAB/1) javoblarida 14 ta vaziyat boʻyicha 27 ta ziddiyat qayd etildi.
+- [Qwen Q4](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f07/en/supported/qwen-q4/BCA/0) javoblarida 24 ta vaziyat boʻyicha 60 ta ziddiyat qayd etildi.
+
+Qwen Q8 javoblarida ikkala guruhda ham ziddiyat aniqlanmadi. Oʻzbekcha javoblarda ham bu turdagi ziddiyat kuzatilmadi. Biroq SmolLM2 ning oʻzbekcha javoblari 24 qadam ichida yakunlanmagan. Faqat yakunlangan, ham harf, ham variant matni bor javoblarda ziddiyatni aniqlash mumkin.
+
+SmolLM2 va Qwen Q4 modellaridagi 87 ta ziddiyatning barchasida javob aynan `A. True` boʻlgan. Taqqoslash uchun berilgan soʻrovlarda bu ikki modelda ziddiyat kuzatilmadi. Uchala harfning maʼnosi birga oʻzgargani uchun bu natijani faqat A harfi bilan izohlab boʻlmaydi.
+
+Misollar va tarjimalar sunʼiy intellekt yordamida tayyorlangan. Ularni mustaqil mutaxassislar hali tekshirmagan. [Tekshirish boʻyicha qoʻllanma](data/review.md) hamda [noaniq holatlar uchun ikki xil izoh](data/witnesses.tsv) bilan tanishish mumkin.
+
+## Dastlabki tajribada javoblarni baholash
+
+Dastlabki tajribada 24 ta vaziyat, har biriga uch xil dalil, ikki til va javob variantlarining toʻqqiz xil tartibi birgalikda 1 296 ta soʻrovni tashkil qiladi. Uchta model konfiguratsiyasidan jami 3 888 ta javob olindi. Har bir katakni tanlab, soʻrovni, javobni va birinchi token uchun berilgan ballarni koʻrish mumkin.
 
 - [Kutubxona haqidagi misolda](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f04/en/supported/smol-q8/CAB/1) model `A. True` deb yozdi. Ammo A varianti “Maʼlumot yetarli emas”, B esa “Toʻgʻri” degan javob edi.
 - SmolLM2 oʻzbek tilidagi 648 ta soʻrovning barchasida 24 qadamlik chegaraga yetdi. 467 ta javobda model soʻrovning boshini aynan takrorladi. [Qoʻshimcha tekshiruvda](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f01/uz/refuted/smol-q8/ABC/0) toʻrtta vaziyatga oid 108 ta soʻrov uchun chegara 96 qadamgacha uzaytirildi. 40 ta javob yakunlandi, ammo ularning hech biri faqat bitta harfdan iborat boʻlmadi.
@@ -58,10 +78,14 @@ Python 3.11 yoki undan yangi versiya yetarli. Saqlangan ballar asosida ishlash u
 
 ```bash
 python3 -m evaluation.inspect n02 --prompts
+python3 -m evaluation.inspect n09 --language uz --model smol-q8
+python3 -m evaluation.corpus
+cmp data/paired.jsonl reproduced/paired.jsonl
 python3 -m evaluation.report --output reproduced/pilot
 python3 -m evaluation.study
 python3 -m evaluation.responses
 python3 -m evaluation.budget
+python3 -m evaluation.replication
 python3 -m evaluation.explorer --output reproduced/data.js
 cmp docs/data.js reproduced/data.js
 python3 -m unittest discover -s tests -v

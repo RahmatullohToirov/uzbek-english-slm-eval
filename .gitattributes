@@ -7,3 +7,7 @@ experiments/layouts/*.tsv linguist-generated=true
 docs/data.js linguist-generated=true
 experiments/responses/raw/*.json linguist-generated=true
 experiments/responses/*.tsv linguist-generated=true
+data/paired.jsonl linguist-generated=true
+experiments/replication/raw/*.json linguist-generated=true
+experiments/replication/*.tsv linguist-generated=true
+experiments/replication/contrasts.svg linguist-generated=true

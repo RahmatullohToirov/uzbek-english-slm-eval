@@ -6,6 +6,11 @@ authors:
   - family-names: Toirov
     given-names: Rahmatulloh
 repository-code: "https://github.com/RahmatullohToirov/uzbek-english-slm-eval"
+url: "https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/"
+abstract: >-
+  A bilingual natural language inference benchmark with paired English and
+  Uzbek examples. The evaluation compares whole responses, first-token scores,
+  evidence changes and answer arrangements across a pilot and a replication.
 license: MIT
 keywords:
   - natural language inference

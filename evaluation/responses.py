@@ -131,11 +131,13 @@ def response(row, pieces, ends, ids, case, limit):
     )
 
 
-def validate(raw, items, name, reference=None, *, limit=LIMIT):
+def validate(
+    raw, items, name, reference=None, *, limit=LIMIT, configs=CONFIGS, protocol=None
+):
     if (
         raw["model"] != name
         or raw["weights"] != MODELS[name].sha256
-        or raw["protocol"] != digest(items)
+        or raw["protocol"] != (digest(items) if protocol is None else protocol)
     ):
         raise ValueError("Mismatched checkpoint or prompt digest")
     spec = raw["decoder"]
@@ -180,7 +182,7 @@ def validate(raw, items, name, reference=None, *, limit=LIMIT):
         if token in pieces and pieces[token] != letter.encode("ascii"):
             raise ValueError("Letter token bytes disagree")
     by_case = {c.key: c for c in items}
-    expected = {(*c.key, r, layout) for c in items for r, layout in CONFIGS}
+    expected = {(*c.key, r, layout) for c in items for r, layout in configs}
     observed = {}
     for row in raw["rows"]:
         k = tuple(row["key"])
@@ -414,6 +416,10 @@ def report(runs):
 def write(folder, runs):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "summary.md").write_text(report(runs), encoding="utf-8")
+    write_decisions(folder, runs)
+
+
+def write_decisions(folder, runs):
     with (folder / "decisions.tsv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, delimiter="\t", lineterminator="\n")
         writer.writerow(

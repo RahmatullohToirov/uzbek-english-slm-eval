@@ -1,15 +1,34 @@
 # Uzbek–English Small Language Model Evaluation
 
 [![Evaluation](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/actions/workflows/evaluation.yml/badge.svg)](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/actions/workflows/evaluation.yml)
-[**Open the response atlas**](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [Oʻzbekcha](README.uz.md) · [Data card](data/README.md) · [Results](experiments/responses/summary.md) · [Reproduce](#reproduce-the-report-offline)
+[**Open the response atlas**](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [Oʻzbekcha](README.uz.md) · [Browse the dataset](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#dataset) · [Replication results](experiments/replication/summary.md) · [Reproduce](#reproduce-the-report-offline)
 
-**When asked for a single letter, what does a small model actually write?** SmolLM2 360M started all 648 English replies with A, B or C. Only 100 stopped at a single letter. Across SmolLM2 and Qwen Q4, all 42 replies where the letter contradicted the option text said exactly `A. True`. In every one, A meant “Not enough information”.
+**What happens when a model writes `A. True` but A means “Not enough information”?** We found this contradiction in an initial bilingual pilot. Then we froze a comparison and tested it on 48 new scenarios.
 
-[![Interactive atlas comparing SmolLM2 responses across English and Uzbek prompts. Each tile opens the underlying prompt, reply and scores.](experiments/atlas.png)](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/)
+[![Interactive atlas of SmolLM2 responses in English and Uzbek across four arrangements. Each tile opens a prompt, reply and scores.](experiments/atlas.png)](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/)
 
-This research pilot evaluates how small language models respond to changing evidence in Uzbek and English. It uses **24 original scenarios** with paired translations and provisional labels. Three evidence conditions and nine answer arrangements yield 1,296 prompts per model configuration. The atlas contains **3,888 generated replies** across three configurations, plus 108 longer continuations.
+The benchmark contains **72 original scenarios** in Uzbek and English. Change the evidence while keeping the claim fixed, move the answer letters, and compare the generated reply with the first-token scores. The atlas includes **7,344 replies** across three model configurations and a separate check with 108 longer continuations.
 
-## Three results you can inspect
+| Cohort | Scenarios | Labeled cases | Arrangements per case | Responses |
+|---|---:|---:|---:|---:|
+| [Pilot](data/scenarios.tsv) | 24 | 144 | 9 | 3,888 |
+| [Replication](data/replication.tsv) | 48 | 288 | 4 | 3,456 |
+
+[**Download 432 cases as JSONL**](https://raw.githubusercontent.com/RahmatullohToirov/uzbek-english-slm-eval/main/data/paired.jsonl) · [Data card](data/README.md) · [Review workflow](data/review.md) · [Examples for unresolved claims](data/witnesses.tsv)
+
+## Did the conflicts recur?
+
+The [analysis plan](experiments/replication-plan.md) fixed the new questions and comparison before inference. Each model saw 288 English prompts where A meant insufficient evidence and 288 controls where A meant true or false. We counted a conflict when the letter and the option text in a completed reply disagreed.
+
+- [SmolLM2 360M Q8](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f08/en/supported/smol-q8/CAB/1) produced 27 conflicts across 14 scenarios in the target conditions and zero in the controls.
+- [Qwen2.5 0.5B Q4](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f07/en/supported/qwen-q4/BCA/0) produced 60 conflicts across 24 scenarios in the target conditions and zero in the controls.
+- [Qwen2.5 0.5B Q8](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#replication/qwen-q8/format) produced no conflicts in either group. It returned 474 recognizable letter–text pairs in 576 English replies.
+
+[![Target minus control conflict rates on the 48 new scenarios](experiments/replication/contrasts.svg)](experiments/replication/summary.md)
+
+SmolLM2 and Qwen Q4 produced conflicts in different row orders. All 87 conflicting replies said `A. True`. No Uzbek replies met the conflict definition, but every Uzbek SmolLM2 reply reached the 24-step cap. Only a completed letter–text pair can register a conflict. The experiment changes all three letter meanings together, so it cannot attribute the effect to A alone. The [replication study](experiments/replication.md) covers the matched comparisons, confidence intervals and limitations.
+
+## Three findings from the original pilot
 
 | Observation | Open the evidence |
 |---|---|
@@ -26,8 +45,9 @@ The [generation report](experiments/responses/summary.md) separates format compl
 | 01 · [Paired inference](results/summary.md) | Change the facts, keep the claim fixed and cycle the three options. | [1,296 first-token measurements](results/raw/) |
 | 02 · [Letter placement](experiments/layouts.md) | Move the letters independently of the meanings. Compare blank-prompt calibration. | [3,888 prompts and 54 controls](experiments/layouts/summary.md) |
 | 03 · [Greedy generation](experiments/responses.md) | Let each model generate from the full vocabulary on the same task prompts. | [Per-prompt replies](experiments/responses/decisions.tsv) · [Budget check](experiments/responses/budget.md) |
+| 04 · [Replication](experiments/replication.md) | Repeat a fixed comparison on 48 new scenarios. | [3,456 replies](experiments/replication/decisions.tsv) · [Estimates](experiments/replication/summary.md) |
 
-These studies reuse scenarios and prompts. The independent unit for the paired bootstrap is a scenario. The 24 scenarios are synthetic and AI-assisted. Their translations and labels await independent bilingual review.
+The first three studies reuse the 24 pilot scenarios. The fourth uses a disjoint set. The paired bootstrap resamples whole scenarios. The examples are synthetic and AI-assisted. Their translations and labels await independent bilingual review.
 
 <details>
 <summary><strong>Earlier findings on answer order, quantization and language agreement</strong></summary>
@@ -67,12 +87,15 @@ These measurements describe a particular set of prompts and checkpoints. They ca
 
 ## Reproduce the report offline
 
-Python 3.11 or later is sufficient. The saved files include the model hashes, prompt digests, initial scores, generated token IDs and token bytes. Replay checks all 3,888 first-token controls against the previous study and all 108 longer prefixes against the original continuations.
+Python 3.11 or later is sufficient. The saved files include the model hashes, prompt digests, initial scores, generated token IDs and token bytes. Replay checks all 3,888 first-token controls against the previous study and all 108 longer prefixes against the original continuations. A separate [fresh inference audit](experiments/replication.md#audit-results) reproduced all 288 sampled replication replies token for token.
 
 ```bash
 git clone https://github.com/RahmatullohToirov/uzbek-english-slm-eval.git
 cd uzbek-english-slm-eval
 python3 -m evaluation.inspect n02
+python3 -m evaluation.inspect n09 --language uz --model smol-q8
+python3 -m evaluation.corpus
+cmp data/paired.jsonl reproduced/paired.jsonl
 python3 -m evaluation.report --output reproduced/pilot
 diff -ru --exclude=raw results reproduced/pilot
 python3 -m evaluation.study
@@ -80,6 +103,8 @@ diff -ru --exclude=raw --exclude=tokens.json experiments/layouts reproduced/layo
 python3 -m evaluation.responses
 python3 -m evaluation.budget
 diff -ru --exclude=raw experiments/responses reproduced/responses
+python3 -m evaluation.replication
+diff -ru --exclude=raw experiments/replication reproduced/replication
 python3 -m evaluation.explorer --output reproduced/data.js
 cmp docs/data.js reproduced/data.js
 python3 -m unittest discover -s tests -v
@@ -112,7 +137,7 @@ python -m evaluation.run smol-q8 --output fresh/raw/smol-q8.json
 python -m evaluation.report --input fresh/raw --models smol-q8 --output fresh
 ```
 
-For the full follow-ups see [fresh generation](experiments/responses.md#fresh-inference) and [letter placement](experiments/layouts.md#fresh-inference). To complete the original pilot, run both Qwen configurations and rebuild its report.
+For the new cohort see [replication inference and cache audit](experiments/replication.md#fresh-inference-and-cache-audit). For the earlier studies see [fresh generation](experiments/responses.md#fresh-inference) and [letter placement](experiments/layouts.md#fresh-inference). To complete the original pilot, run both Qwen configurations and rebuild its report.
 
 ```bash
 python -m evaluation.models qwen-q8 qwen-q4
@@ -125,7 +150,7 @@ python -m evaluation.report --input fresh/raw --output fresh
 
 ```mermaid
 flowchart LR
-  A[24 scenarios] --> B[Three evidence variants]
+  A[24 pilot scenarios] --> B[Three evidence variants]
   B --> C[English and Uzbek]
   C --> D[Three meaning orders]
   D --> E[Original ABC scores]
@@ -136,6 +161,10 @@ flowchart LR
   H --> I
   E --> J[Paired scenario analysis]
   I --> J
+  K[48 new scenarios] --> L[Four matched arrangements]
+  L --> M[Compare targets and controls]
+  I --> M
+  M --> J
 ```
 
 <details>
@@ -161,6 +190,6 @@ python -m evaluation.audit qwen-q4
 
 ## Contributing and citation
 
-The highest priorities are independent review of the Uzbek translations, new scenarios written without access to model predictions and alternative prompts evaluated on a held-out set. [Contribution guidelines](CONTRIBUTING.md) explain how to document ambiguous cases.
+The next research priority is [independent bilingual review](data/review.md) of the translations and provisional labels. Other useful extensions include new scenarios written without access to model predictions and alternative prompts tested on unseen examples. [Contribution guidelines](CONTRIBUTING.md) explain how to document ambiguous cases.
 
 The [MIT license](LICENSE) covers the original code and data. Upstream weights retain their own licenses. The atlas uses [Space Grotesk](https://fontsource.org/fonts/space-grotesk) and [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono) with [bundled SIL Open Font Licenses](docs/fonts/). Cite the benchmark using [CITATION.cff](CITATION.cff) and include the Git revision and model file identifiers.

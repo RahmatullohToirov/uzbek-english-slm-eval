@@ -1,6 +1,10 @@
 "use strict";
 
-const {labels, options, layouts, orders, models, questions, outputs, instructions} = studyData;
+const {labels, options, orders, models, questions, outputs, instructions, pilotIDs, grids, targets} = studyData;
+const studyOf = id => pilotIDs.includes(id) ? "pilot" : "replication";
+const gridOf = id => grids[studyOf(id)];
+const target = (rotation, layout) => targets.some(([r, l]) => r === rotation && l === layout);
+let split = "replication";
 const byId = id => document.getElementById(id);
 const languages = {en: "English", uz: "Uzbek"};
 const scenarios = [...new Set(Object.keys(questions).map(k => k.split("/")[0]))];
@@ -9,7 +13,11 @@ const skills = [...new Set(scenarios.map(skill))];
 const title = s => s.charAt(0).toUpperCase() + s.slice(1);
 const pct = (a, b) => (100 * a / b).toFixed(1) + "%";
 const formats = {letter: "Letter", phrase: "Phrase", other: "Other", limit: "Limit"};
-const initials = ["n02", "uz", "refuted", "smol-q8", "BCA", "0"];
+const defaults = {
+  pilot: ["n02", "uz", "refuted", "smol-q8", "BCA", "0"],
+  replication: ["n09", "en", "unknown", "smol-q8", "CAB", "1"]
+};
+const initials = defaults.replication;
 const choices = Object.keys(models);
 let selected = [...initials];
 let mode = "format";
@@ -29,7 +37,20 @@ function pair(term, value) {
 }
 
 for (const model of choices) byId("model").add(new Option(models[model], model));
-for (const id of scenarios) byId("scenario").add(new Option(id.toUpperCase() + "  /  " + title(skill(id)), id));
+for (const s of skills) byId("skill").add(new Option(title(s), s));
+function chooseStudy(name) {
+  split = name;
+  if (studyOf(selected[0]) !== split) {
+    const model = selected[3];
+    selected = [...defaults[split]];
+    selected[3] = model;
+  }
+  byId("split").value = split;
+  byId("scenario").replaceChildren();
+  for (const id of scenarios.filter(id => studyOf(id) === split)) {
+    byId("scenario").add(new Option(id.toUpperCase() + "  /  " + title(skill(id)), id));
+  }
+}
 for (const label of labels) byId("variants").add(new Option(title(label), label));
 
 function interpret(key, model, i) {
@@ -37,8 +58,7 @@ function interpret(key, model, i) {
   const {views, replies} = outputs[model][key];
   const [text, type, meaning, length, detail, expanded] = replies[i];
   const [best, first, mass, ...scores] = views[i];
-  const rotation = Math.floor(i / 3);
-  const layout = layouts[i % 3];
+  const [rotation, layout] = gridOf(id)[i];
   const expected = layout[orders[rotation].indexOf(gold)];
   const literal = meaning === gold;
   const strict = type === "letter" && literal;
@@ -49,17 +69,29 @@ function interpret(key, model, i) {
   };
 }
 
+// A block spans six scenarios per skill, each with three evidence variants.
+const blockSize = 6;
+const segmentSize = blockSize * labels.length;
+const columns = skills.length * segmentSize;
 const rows = {};
-for (const model of choices) {
-  rows[model] = {};
-  for (const lang of Object.keys(languages)) {
-    const records = [];
-    for (let i = 0; i < 9; i++) {
-      for (const id of scenarios) {
-        for (const gold of labels) records.push(interpret([id, lang, gold].join("/"), model, i));
+for (const [study, grid] of Object.entries(grids)) {
+  rows[study] = {};
+  const ids = scenarios.filter(id => studyOf(id) === study);
+  for (const model of choices) {
+    rows[study][model] = {};
+    for (const lang of Object.keys(languages)) {
+      const records = [];
+      for (let offset = 0; offset < ids.length / skills.length; offset += blockSize) {
+        for (let i = 0; i < grid.length; i++) {
+          for (const s of skills) {
+            for (const id of ids.filter(id => skill(id) === s).slice(offset, offset + blockSize)) {
+              for (const gold of labels) records.push(interpret([id, lang, gold].join("/"), model, i));
+            }
+          }
+        }
       }
+      rows[study][model][lang] = records;
     }
-    rows[model][lang] = records;
   }
 }
 
@@ -67,12 +99,12 @@ const correctCount = (records, metric) => records.filter(r => metric === "format
 function comparison(model) {
   const table = byId("comparison").tBodies[0];
   table.replaceChildren();
-  for (const [name, groups] of Object.entries(rows)) {
+  for (const [name, groups] of Object.entries(rows[split])) {
     for (const [lang, records] of Object.entries(groups)) {
       const row = table.insertRow();
       row.classList.toggle("current", name === model);
       const link = element("a", models[name]);
-      link.href = "#overview/" + name + "/" + mode;
+      link.href = atlasHash(name);
       row.insertCell().append(link);
       row.insertCell().textContent = languages[lang];
       for (const metric of ["format", "forced", "strict", "literal", "expanded"]) {
@@ -123,8 +155,7 @@ function renderBand(lang, records) {
   const grid = element("div", undefined, "map");
   grid.setAttribute("role", "group");
   grid.setAttribute("aria-label", languages[lang] + " prompts. Arrow keys move between responses.");
-  for (const s of skills) grid.append(element("span", s, "axis"));
-  const columns = scenarios.length * labels.length;
+  grid.classList.toggle("replication", split === "replication");
   const links = records.map((r, index) => {
     const tile = element("a", undefined, "tile " + group(r));
     tile.href = r.hash;
@@ -153,9 +184,17 @@ function renderBand(lang, records) {
     });
     return tile;
   });
-  for (let i = 0; i < links.length; i += 18) {
+  const block = columns * grids[split].length;
+  for (let i = 0; i < links.length; i += segmentSize) {
+    if (i % block === 0) {
+      for (const [j, s] of skills.entries()) {
+        const start = i + j * segmentSize;
+        const range = records[start].id + "–" + records[start + segmentSize - 1].id;
+        grid.append(element("span", s + "  " + range, "axis"));
+      }
+    }
     const segment = element("div", undefined, "segment");
-    segment.append(...links.slice(i, i + 18));
+    segment.append(...links.slice(i, i + segmentSize));
     grid.append(segment);
   }
   scroller.append(grid);
@@ -164,7 +203,10 @@ function renderBand(lang, records) {
 }
 
 function atlas() {
-  const groups = rows[selected[3]];
+  const groups = rows[split][selected[3]];
+  byId("denominator").textContent = groups.en.length + " prompts per row, grouped into " + groups.en.length / (3 * grids[split].length) + " scenarios.";
+  byId("effects").hidden = split === "pilot";
+  if (split === "replication") showContrast(groups);
   byId("metric").value = mode;
   const enabled = new Set(Object.values(groups).flat().map(group));
   const info = byId("selection-info");
@@ -206,12 +248,14 @@ function atlas() {
 
 function arrangements(views, current) {
   const grid = byId("matrix");
+  const configs = grids[split];
+  const layouts = [...new Set(configs.map(item => item[1]))];
+  grid.style.gridTemplateColumns = "58px repeat(" + layouts.length + ", minmax(0, 1fr))";
   grid.replaceChildren(element("span", "Order"));
   for (const layout of layouts) grid.append(element("span", layout));
   views.forEach(([letter], i) => {
-    const rotation = Math.floor(i / 3);
-    const layout = layouts[i % 3];
-    if (i % 3 === 0) grid.append(element("span", `${rotation + 1}`));
+    const [rotation, layout] = configs[i];
+    if (i % layouts.length === 0) grid.append(element("span", `${rotation + 1}`));
     const button = element("button", letter);
     button.setAttribute("aria-label", `Order ${rotation + 1}, ${layout}, best letter ${letter}`);
     button.setAttribute("aria-pressed", i === current);
@@ -226,7 +270,7 @@ function arrangements(views, current) {
 function inspector() {
   const [id, lang, gold, model, layout, order] = selected;
   const key = [id, lang, gold].join("/");
-  const index = Number(order) * 3 + layouts.indexOf(layout);
+  const index = gridOf(id).findIndex(([r, l]) => r === Number(order) && l === layout);
   const r = interpret(key, model, index);
   const {views, votes} = outputs[model][key];
   byId("scenario").value = id;
@@ -281,30 +325,44 @@ function inspector() {
   byId("mass").textContent = r.mass < 0.01 ? "<0.01%" : r.mass.toFixed(2) + "%";
   const bestMeaning = orders[order][layout.indexOf(r.best)];
   byId("verdict").textContent = bestMeaning ? r.best + "  /  " + title(bestMeaning) : "Tie";
-  byId("pooled").replaceChildren(...["Pilot (3)", "All nine", "Calibrated"].map((method, i) => pair(method, title(votes[i]))));
-  const moved = rows[model][lang].filter(row => row.layout[0] !== "A");
+  byId("witness").hidden = gold !== "unknown";
+  byId("worlds").replaceChildren(...studyData.witnesses[id].map((text, i) => pair(i ? "If false" : "If true", text)));
+  byId("pooled").replaceChildren();
+  byId("condition").textContent = "";
+  if (votes) {
+    byId("pooled").append(...["Pilot (3)", "All nine", "Calibrated"].map((method, i) => pair(method, title(votes[i]))));
+  } else {
+    byId("condition").textContent = target(r.rotation, layout)
+      ? "Target arrangement. A means not enough information."
+      : "Control arrangement. A means " + title(orders[order][layout.indexOf("A")]) + ".";
+  }
+  const moved = rows[split][model][lang].filter(row => row.layout[0] !== "A");
   const a = moved.filter(row => row.best === "A").length;
   byId("aggregate").textContent = `Across ${moved.length} ${languages[lang]} prompts where A moved below the first row, A ranked highest among the three letters ${a} times.`;
 }
 
-const atlasHash = () => "#overview/" + selected[3] + "/" + mode;
+const atlasHash = (model = selected[3]) => (split === "pilot" ? "#overview/" : "#replication/") + model + "/" + mode;
 function render() {
   const previous = page;
   const parts = location.hash.slice(1).split("/");
   const [id, lang, gold, model, layout, rotation] = parts;
   page = "overview";
-  if (id === "methods") {
-    page = "methods";
-  } else if (id === "overview") {
+  if (id === "methods" || id === "dataset") {
+    page = id;
+  } else if (id === "overview" || id === "replication") {
+    chooseStudy(id === "overview" ? "pilot" : "replication");
     if (choices.includes(lang)) selected[3] = lang;
     if (["format", "forced", "strict", "expanded"].includes(gold)) mode = gold;
   } else if (parts.length === 6 && scenarios.includes(id) && ["uz", "en"].includes(lang)
-    && labels.includes(gold) && choices.includes(model) && layouts.includes(layout)
-    && ["0", "1", "2"].includes(rotation)) {
+    && labels.includes(gold) && choices.includes(model)
+    && gridOf(id).some(([r, l]) => String(r) === rotation && l === layout)) {
     selected = parts;
+    chooseStudy(studyOf(id));
     page = "inspect";
+  } else {
+    chooseStudy("replication");
   }
-  const titles = {overview: "Response atlas", inspect: "Response inspector", methods: "Methods"};
+  const titles = {overview: "Response atlas", inspect: "Response inspector", dataset: "Paired evidence", methods: "Methods"};
   for (const name of Object.keys(titles)) {
     byId(name + "-panel").hidden = name !== page;
     const link = byId(name + "-link");
@@ -313,12 +371,14 @@ function render() {
   }
   byId("title").textContent = titles[page];
   document.title = titles[page] + " · Uzbek–English SLM Eval";
-  byId("model-field").hidden = page === "methods";
+  document.querySelector(".controls").hidden = page === "methods" || page === "dataset";
+  byId("eyebrow").textContent = page === "overview" || page === "inspect" ? "Bilingual inference  /  " + split : "Uzbek × English";
   byId("model").value = selected[3];
   byId("overview-link").href = atlasHash();
   byId("inspect-link").href = "#" + selected.join("/");
   if (page === "overview") atlas();
   if (page === "inspect") inspector();
+  if (page === "dataset") dataset();
   if (page !== previous) {
     window.scrollTo(0, 0);
     if (previous) byId("main").focus({preventScroll: true});
@@ -342,7 +402,117 @@ byId("metric").onchange = event => {
   mode = event.target.value;
   change(selected);
 };
-byId("reset").onclick = () => change([...initials]);
+byId("reset").onclick = () => change([...defaults[split]]);
+byId("split").onchange = event => {
+  chooseStudy(event.target.value);
+  change(selected);
+};
 document.querySelector(".skip").onclick = () => byId("main").focus();
+function showContrast(groups) {
+  const box = byId("contrast");
+  box.replaceChildren();
+  for (const [lang, records] of Object.entries(groups)) {
+    const info = studyData.contrasts[selected[3] + "/" + lang];
+    const col = element("section");
+    const heading = element("h3", languages[lang]);
+    col.append(heading);
+    for (const group of ["target", "control"]) {
+      const label = element("div", title(group), "count-label");
+      const count = info[group];
+      label.append(element("strong", `${count} / ${info.n}`));
+      const track = element("div", undefined, "track");
+      const bar = element("div");
+      bar.style.width = pct(count, info.n);
+      track.append(bar);
+      col.append(label, track);
+    }
+    col.append(element("p", "Difference in percentage points [95% interval]", "note"), element("code", info.interval));
+    const sample = records.find(r => r.detail === "conflict");
+    if (sample) {
+      const anchor = element("a", "Read a conflict ↗");
+      anchor.href = sample.hash;
+      col.append(anchor);
+    }
+    box.append(col);
+  }
+}
+
+// Match the apostrophe variants common in Uzbek keyboards without changing stored data.
+const normalize = text => text.normalize("NFC").toLowerCase().replace(/[ʻʼ‘’'\x60]/g, "");
+function matchingIds() {
+  const q = normalize(byId("search").value.trim());
+  const cohort = byId("cohort").value;
+  const selectedSkill = byId("skill").value;
+  return scenarios.filter(id => {
+    if (cohort !== "all" && studyOf(id) !== cohort) return false;
+    if (selectedSkill !== "all" && skill(id) !== selectedSkill) return false;
+    return id.includes(q) || Object.keys(languages).some(lang =>
+      labels.some(label => questions[[id, lang, label].join("/")].some(t => normalize(t).includes(q))));
+  });
+}
+
+function asExample(id, lang, label) {
+  const [skill, premise, hypothesis] = questions[[id, lang, label].join("/")];
+  return {split: studyOf(id), scenario_id: id, language: lang, skill, premise, hypothesis, label};
+}
+
+function dataset() {
+  const ids = matchingIds();
+  const list = byId("examples");
+  list.replaceChildren();
+  byId("result-count").textContent = `${ids.length} scenario${ids.length === 1 ? "" : "s"}  /  ${ids.length * 6} cases`;
+  byId("export").disabled = !ids.length;
+  for (const id of ids) {
+    const entry = element("details", undefined, "scenario");
+    const head = element("summary");
+    head.append(element("span", `${id.toUpperCase()}  /  ${title(skill(id))}  /  ${title(studyOf(id))}`, "caption"));
+    for (const lang of Object.keys(languages)) {
+      const statement = element("span", asExample(id, lang, labels[0]).hypothesis);
+      statement.lang = lang;
+      head.append(statement);
+    }
+    entry.append(head);
+    entry.ontoggle = () => {
+      if (!entry.open || entry.childElementCount > 1) return;
+      for (const label of labels) {
+        const section = element("div", undefined, "evidence");
+        section.append(element("h3", title(label)));
+        for (const lang of Object.keys(languages)) {
+          const link = element("a", asExample(id, lang, label).premise + " ↗");
+          link.href = "#" + [id, lang, label, selected[3], "BCA", "0"].join("/");
+          link.lang = lang;
+          section.append(link);
+        }
+        entry.append(section);
+      }
+      const explanation = element("dl", undefined, "alternatives");
+      explanation.append(...studyData.witnesses[id].map((text, i) => pair(i ? "If false" : "If true", text)));
+      entry.append(element("p", "Two possibilities for the unknown case", "note"), explanation);
+    };
+    list.append(entry);
+  }
+}
+
+byId("search").oninput = dataset;
+byId("cohort").onchange = byId("skill").onchange = dataset;
+byId("clear").onclick = () => {
+  byId("search").value = "";
+  byId("cohort").value = byId("skill").value = "all";
+  dataset();
+};
+byId("export").onclick = () => {
+  const lines = [];
+  for (const id of matchingIds()) {
+    for (const lang of Object.keys(languages)) {
+      for (const label of labels) lines.push(JSON.stringify(asExample(id, lang, label)));
+    }
+  }
+  const file = new Blob([lines.join("\n") + "\n"], {type: "application/x-ndjson"});
+  const link = element("a");
+  link.download = "paired-evidence.jsonl";
+  link.href = URL.createObjectURL(file);
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
 window.addEventListener("hashchange", render);
 render();
