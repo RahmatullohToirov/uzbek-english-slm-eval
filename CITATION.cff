@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the benchmark and specify the Git revision, model file and evaluation protocol."
+title: "Uzbek–English Small Language Model Evaluation"
+type: software
+authors:
+  - family-names: Toirov
+    given-names: Rahmatulloh
+repository-code: "https://github.com/RahmatullohToirov/uzbek-english-slm-eval"
+license: MIT
+keywords:
+  - natural language inference
+  - Uzbek
+  - multilingual evaluation
+  - small language models
+  - quantization

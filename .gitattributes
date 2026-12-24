@@ -1,0 +1,4 @@
+* text=auto eol=lf
+results/raw/*.json linguist-generated=true
+results/decisions.tsv linguist-generated=true
+results/accuracy.svg linguist-generated=true

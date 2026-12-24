@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 482" role="img">
+<title>Predicted judgments after rotating choices, and accuracy by language</title>
+<rect width="100%" height="100%" rx="16" fill="#f7f9fc"/>
+<g fill="#172845" font-family="system-ui, sans-serif">
+<text x="25" y="40" font-size="23" font-weight="700">Which answers did the models choose?</text>
+<text x="25" y="69" font-size="15">Every language has the same 72 cases. Each of the three judgments is correct 24 times.</text>
+<text x="25" y="114" font-size="15" font-weight="600">Model</text>
+<text x="811" y="114" font-size="15" font-weight="600">Accuracy</text>
+<rect x="266" y="101" width="14" height="14" rx="2" fill="#2753bf"/><text x="286" y="114" font-size="15">Supported</text>
+<rect x="397" y="101" width="14" height="14" rx="2" fill="#aa4519"/><text x="417" y="114" font-size="15">Refuted</text>
+<rect x="528" y="101" width="14" height="14" rx="2" fill="#087666"/><text x="548" y="114" font-size="15">Unknown</text>
+<rect x="659" y="101" width="14" height="14" rx="2" fill="#5e6377"/><text x="679" y="114" font-size="15">Tie</text>
+<text x="25" y="179" font-size="17" font-weight="600">Qwen2.5 0.5B Q8</text>
+<text x="220" y="160" font-size="15">EN</text>
+<rect x="266.00" y="140" width="508.00" height="29" fill="#2753bf"><title>supported · 72</title></rect>
+<text x="520.00" y="160" font-size="15" fill="white" text-anchor="middle">72</text>
+<text x="824" y="160" font-size="16">33.3%</text>
+<text x="220" y="198" font-size="15">UZ</text>
+<rect x="266.00" y="178" width="42.33" height="29" fill="#2753bf"><title>supported · 6</title></rect>
+<text x="287.17" y="198" font-size="15" fill="white" text-anchor="middle">6</text>
+<rect x="308.33" y="178" width="465.67" height="29" fill="#087666"><title>unknown · 66</title></rect>
+<text x="541.17" y="198" font-size="15" fill="white" text-anchor="middle">66</text>
+<text x="824" y="198" font-size="16">34.7%</text>
+<text x="25" y="279" font-size="17" font-weight="600">Qwen2.5 0.5B Q4</text>
+<text x="220" y="260" font-size="15">EN</text>
+<rect x="266.00" y="240" width="508.00" height="29" fill="#2753bf"><title>supported · 72</title></rect>
+<text x="520.00" y="260" font-size="15" fill="white" text-anchor="middle">72</text>
+<text x="824" y="260" font-size="16">33.3%</text>
+<text x="220" y="298" font-size="15">UZ</text>
+<rect x="266.00" y="278" width="91.72" height="29" fill="#2753bf"><title>supported · 13</title></rect>
+<text x="311.86" y="298" font-size="15" fill="white" text-anchor="middle">13</text>
+<rect x="357.72" y="278" width="416.28" height="29" fill="#087666"><title>unknown · 59</title></rect>
+<text x="565.86" y="298" font-size="15" fill="white" text-anchor="middle">59</text>
+<text x="824" y="298" font-size="16">33.3%</text>
+<text x="25" y="379" font-size="17" font-weight="600">SmolLM2 360M Q8</text>
+<text x="220" y="360" font-size="15">EN</text>
+<rect x="266.00" y="340" width="28.22" height="29" fill="#2753bf"><title>supported · 4</title></rect>
+<text x="280.11" y="360" font-size="15" fill="white" text-anchor="middle">4</text>
+<rect x="294.22" y="340" width="56.44" height="29" fill="#aa4519"><title>refuted · 8</title></rect>
+<text x="322.44" y="360" font-size="15" fill="white" text-anchor="middle">8</text>
+<rect x="350.67" y="340" width="423.33" height="29" fill="#087666"><title>unknown · 60</title></rect>
+<text x="562.33" y="360" font-size="15" fill="white" text-anchor="middle">60</text>
+<text x="824" y="360" font-size="16">27.8%</text>
+<text x="220" y="398" font-size="15">UZ</text>
+<rect x="266.00" y="378" width="239.89" height="29" fill="#2753bf"><title>supported · 34</title></rect>
+<text x="385.94" y="398" font-size="15" fill="white" text-anchor="middle">34</text>
+<rect x="505.89" y="378" width="268.11" height="29" fill="#087666"><title>unknown · 38</title></rect>
+<text x="639.94" y="398" font-size="15" fill="white" text-anchor="middle">38</text>
+<text x="824" y="398" font-size="16">29.2%</text>
+<text x="25" y="462" font-size="14">Bar labels count predictions. A constant judgment would score 33.3% accuracy.</text>
+</g></svg>

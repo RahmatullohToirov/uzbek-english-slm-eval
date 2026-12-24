@@ -1,0 +1,49 @@
+id	skill	language	context	supported	refuted	unknown	claim
+f01	lookup	en	The courier left one parcel at the station.	Its only label was green.	Its only label was red.	Its only label was square.	The parcel had a green label.
+f01	lookup	uz	Kuryer bekatda bitta joʻnatma qoldirdi.	Uning yagona yorligʻi yashil edi.	Uning yagona yorligʻi qizil edi.	Uning yagona yorligʻi kvadrat shaklida edi.	Joʻnatmaning yorligʻi yashil edi.
+f02	lookup	en	Each ticket lists a single seat number.	Dilnoza's ticket lists seat 18.	Dilnoza's ticket lists seat 12.	Kamol's ticket lists seat 12.	The number on Dilnoza's ticket is not 12.
+f02	lookup	uz	Har bir chiptada bitta oʻrindiq raqami koʻrsatilgan.	Dilnozaning chiptasida 18-oʻrindiq koʻrsatilgan.	Dilnozaning chiptasida 12-oʻrindiq koʻrsatilgan.	Kamolning chiptasida 12-oʻrindiq koʻrsatilgan.	Dilnozaning chiptasidagi oʻrindiq raqami 12 emas.
+f03	lookup	en	The workshop meets on just one day each week.	It meets on Friday.	It meets on Thursday.	It meets at noon.	The weekly meeting is on Friday.
+f03	lookup	uz	Toʻgarak haftasiga faqat bir kun yigʻiladi.	Uchrashuv juma kuni boʻladi.	Uchrashuv payshanba kuni boʻladi.	Uchrashuv tush payti boʻladi.	Haftalik uchrashuv juma kuni boʻladi.
+f04	lookup	en	The library has a north door and a south door.	At noon the north door was locked.	At noon the north door was unlocked.	At noon the south door was locked.	The north door was locked at noon.
+f04	lookup	uz	Kutubxonaning shimoliy va janubiy eshiklari bor.	Tush payti shimoliy eshik qulflangan edi.	Tush payti shimoliy eshik qulflanmagan edi.	Tush payti janubiy eshik qulflangan edi.	Shimoliy eshik tush payti qulflangan edi.
+f05	lookup	en	Only one person won the chess tournament.	Aziza won the tournament.	Madina won the tournament.	Aziza entered the tournament.	Madina did not win the tournament.
+f05	lookup	uz	Shaxmat musobaqasida faqat bir kishi gʻolib boʻldi.	Musobaqada Aziza gʻolib boʻldi.	Musobaqada Madina gʻolib boʻldi.	Aziza musobaqada qatnashdi.	Madina musobaqada gʻolib boʻlmadi.
+f06	lookup	en	Each box contains exactly one tool.	Box P holds a hammer.	Box P holds a saw.	Box R holds a hammer.	There is a hammer in box P.
+f06	lookup	uz	Har bir qutida faqat bitta asbob bor.	P qutidagi asbob bolgʻa.	P qutidagi asbob arra.	R qutidagi asbob bolgʻa.	P qutida bolgʻa bor.
+n01	quantity	en	A shelf held 14 books. Some books were taken away. No other changes occurred.	Someone removed 5 books.	Someone removed 4 books.	Someone removed fewer than 8 books.	Exactly 9 books remained on the shelf.
+n01	quantity	uz	Javonda 14 ta kitob bor edi. Faqat bir nechta kitob olindi.	Javondan 5 ta kitob olindi.	Javondan 4 ta kitob olindi.	Javondan 8 tadan kam kitob olindi.	Javonda roppa-rosa 9 ta kitob qoldi.
+n02	quantity	en	The small hall has 30 seats.	The group has 31 people.	The group has 30 people.	The group has at least 25 people.	The group is larger than the seating capacity.
+n02	quantity	uz	Kichik zalda 30 ta oʻrindiq bor.	Guruhda 31 kishi bor.	Guruhda 30 kishi bor.	Guruhda kamida 25 kishi bor.	Guruhdagi odamlar soni zaldagi oʻrindiqlar sonidan koʻp.
+n03	quantity	en	There are 3 bags with the same number of apples in each.	Each bag holds 4 apples.	Each bag holds 5 apples.	Each bag holds at least 4 apples.	Together the bags contain exactly 12 apples.
+n03	quantity	uz	Uchta xaltaning har birida teng miqdorda olma bor.	Har bir xaltada 4 ta olma bor.	Har bir xaltada 5 ta olma bor.	Har bir xaltada kamida 4 ta olma bor.	Xaltalarda jami roppa-rosa 12 ta olma bor.
+n04	quantity	en	The morning shift made 16 cups.	The evening shift made 19 cups.	The evening shift made 15 cups.	The evening shift made more than 12 cups.	The morning shift made fewer cups than the evening shift.
+n04	quantity	uz	Ertalabki smenada 16 ta piyola tayyorlandi.	Kechki smenada 19 ta piyola tayyorlandi.	Kechki smenada 15 ta piyola tayyorlandi.	Kechki smenada 12 tadan koʻp piyola tayyorlandi.	Ertalabki smenada kechki smenaga qaraganda kamroq piyola tayyorlandi.
+n05	quantity	en	The first two donations were 8 and 7 blankets. There were three donations in total.	The final donation was 5 blankets.	The final donation was 3 blankets.	The final donation was at most 6 blankets.	At least 20 blankets were donated in total.
+n05	quantity	uz	Dastlabki ikki ehsonda 8 ta va 7 ta adyol berildi. Jami uch marta ehson qilindi.	Oxirgi ehsonda 5 ta adyol berildi.	Oxirgi ehsonda 3 ta adyol berildi.	Oxirgi ehsonda koʻpi bilan 6 ta adyol berildi.	Jami kamida 20 ta adyol ehson qilindi.
+n06	quantity	en	A ticket costs 6 coins. Ali can spend only the coins he has.	Ali has 11 coins.	Ali has 12 coins.	Ali has more than 6 coins.	Ali cannot afford two tickets.
+n06	quantity	uz	Bitta chipta 6 tanga turadi. Ali faqat oʻzidagi tangalarni sarflay oladi.	Alida 11 tanga bor.	Alida 12 tanga bor.	Alida 6 tadan koʻp tanga bor.	Alining puli ikkita chiptaga yetmaydi.
+o01	order	en	Three runners finished without a tie. Lola finished before Otabek.	Zafar finished first.	Zafar finished last.	Zafar finished before Otabek.	Zafar finished before Lola.
+o01	order	uz	Uch yuguruvchi marraga turli vaqtda yetib keldi. Lola Otabekdan oldin keldi.	Zafar birinchi boʻlib keldi.	Zafar oxirgi boʻlib keldi.	Zafar Otabekdan oldin keldi.	Zafar Loladan oldin keldi.
+o02	order	en	The red book is to the left of the blue book on a shelf.	The green book is to the right of the blue book.	The green book is to the left of the red book.	The green book is to the left of the blue book.	The red book is to the left of the green book.
+o02	order	uz	Javonda qizil kitob koʻk kitobning chap tomonida turibdi.	Yashil kitob koʻk kitobning oʻng tomonida turibdi.	Yashil kitob qizil kitobning chap tomonida turibdi.	Yashil kitob koʻk kitobning chap tomonida turibdi.	Qizil kitob yashil kitobning chap tomonida turibdi.
+o03	order	en	The clinic opens at 09:00 each day.	Murod arrived at 08:45.	Murod arrived at 09:15.	Murod arrived in the morning.	Murod arrived before opening time.
+o03	order	uz	Poliklinika har kuni soat 09:00 da ochiladi.	Murod soat 08:45 da keldi.	Murod soat 09:15 da keldi.	Murod ertalab keldi.	Murod poliklinika ochilishidan oldin keldi.
+o04	order	en	The tower is taller than the school.	The school is taller than the shop.	The shop is taller than the tower.	The shop is taller than the school.	The shop is shorter than the tower.
+o04	order	uz	Minora maktabdan balandroq.	Maktab doʻkondan balandroq.	Doʻkon minoradan balandroq.	Doʻkon maktabdan balandroq.	Doʻkon minoradan pastroq.
+o05	order	en	The rehearsal began at 14:00 and ran without a break.	It lasted 50 minutes.	It lasted 70 minutes.	It lasted at least 40 minutes.	The rehearsal ended before 15:00.
+o05	order	uz	Mashq soat 14:00 da boshlanib, tanaffussiz davom etdi.	U 50 daqiqa davom etdi.	U 70 daqiqa davom etdi.	U kamida 40 daqiqa davom etdi.	Mashq soat 15:00 dan oldin tugadi.
+o06	order	en	The museum opened before the park opened.	The gallery opened before the museum.	The gallery opened after the park.	The gallery opened after the museum.	The park opened after the gallery.
+o06	order	uz	Muzey bogʻ ochilishidan oldin ochildi.	Galereya muzeydan oldin ochildi.	Galereya bogʻdan keyin ochildi.	Galereya muzeydan keyin ochildi.	Bogʻ galereyadan keyin ochildi.
+r01	rules	en	Every member of the choir wears a blue badge.	Nodira is a member of the choir.	Nodira wears no badge at all.	Nodira is not a member of the choir.	Nodira wears a blue badge.
+r01	rules	uz	Xorning har bir aʼzosi koʻk nishon taqadi.	Nodira xor aʼzosi.	Nodira umuman nishon taqmaydi.	Nodira xor aʼzosi emas.	Nodira koʻk nishon taqadi.
+r02	rules	en	No bicycles are allowed inside the hall.	Item K is a bicycle.	Item K is allowed inside the hall.	Item K is a suitcase.	Item K is forbidden inside the hall.
+r02	rules	uz	Zalga velosiped olib kirish taqiqlangan.	K buyum velosiped.	K buyumni zalga olib kirish mumkin.	K buyum jomadon.	K buyumni zalga olib kirish taqiqlangan.
+r03	rules	en	All orders over 50 coins qualify for free delivery.	Order R costs 55 coins.	Delivery for order R costs 3 coins.	Order R costs 45 coins.	Delivery for order R is free.
+r03	rules	uz	Qiymati 50 tangadan ortiq boʻlgan barcha buyurtmalar bepul yetkazib beriladi.	R buyurtma 55 tanga turadi.	R buyurtmani yetkazib berish narxi 3 tanga.	R buyurtma 45 tanga turadi.	R buyurtma bepul yetkazib beriladi.
+r04	rules	en	Only registered readers may borrow books.	Kamola may borrow books.	Kamola is not a registered reader.	Kamola may not borrow books.	Kamola is a registered reader.
+r04	rules	uz	Faqat roʻyxatdan oʻtgan kitobxonlarga kitob olishga ruxsat beriladi.	Kamolaga kitob olishga ruxsat berilgan.	Kamola roʻyxatdan oʻtgan kitobxon emas.	Kamolaga kitob olishga ruxsat berilmagan.	Kamola roʻyxatdan oʻtgan kitobxon.
+r05	rules	en	Every express bus stops at the market.	Bus 7 skips the market.	Bus 7 is an express bus.	Bus 7 stops at the market.	Bus 7 is not an express bus.
+r05	rules	uz	Har bir tezyurar avtobus bozor bekatida toʻxtaydi.	7-avtobus bozor bekatida toʻxtamaydi.	7-avtobus tezyurar avtobus.	7-avtobus bozor bekatida toʻxtaydi.	7-avtobus tezyurar avtobus emas.
+r06	rules	en	Any jar stamped P contains rice. Each jar contains only one type of grain.	Jar 2 is stamped P.	Jar 2 contains wheat.	Jar 2 has no P stamp.	Jar 2 contains rice.
+r06	rules	uz	P belgisi qoʻyilgan har bir idishda guruch bor. Har bir idishda faqat bir xil don bor.	2-idishga P belgisi qoʻyilgan.	2-idishda bugʻdoy bor.	2-idishga P belgisi qoʻyilmagan.	2-idishda guruch bor.
