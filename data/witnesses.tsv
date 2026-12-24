@@ -1,0 +1,49 @@
+id	possible_if_true	possible_if_false
+f07	The scarf bag had stripes.	The scarf bag was plain.
+f08	Route 8 ends at Garden Station away from the port.	Both routes end at the port.
+f09	Said both plays and narrates.	Said plays and Anvar narrates.
+f10	The picture is of a bridge.	The picture shows only a tree.
+f11	The key opens only the cellar.	The key opens both the cellar and the gate.
+f12	Pottery is in room 16.	Pottery is in room 20.
+f13	S has a blue triangle.	S has a blue square.
+f14	Both participants are named Karimov.	Participant 14 is Salimov.
+f15	The stamped flap is open.	The stamped flap is closed.
+f16	Lentils are the main ingredient.	Pumpkin is the main ingredient with some lentils.
+f17	The eastern flag is white.	Both flags are black.
+f18	The drummers appear first.	The dancers appear first and the drummers follow.
+n07	28 liters are added.	20 liters are added.
+n08	One roll is removed from each.	Three rolls are removed from each.
+n09	A 50 cm piece is cut.	A 42 cm piece is cut.
+n10	She buys three pens and a notebook.	She buys two pens and a notebook.
+n11	Six children join.	Two children join.
+n12	There are 18 pages.	There are 16 pages.
+n13	Three people board.	Five people board.
+n14	There are 18 players.	There are 21 players.
+n15	There are 14 beads in total.	There are 18 beads in total.
+n16	Each weight is 500 g.	Each weight is 400 g.
+n17	The original price is 45 coins.	The original price is 49 coins.
+n18	There are 42 eggs packed in seven cartons.	There are 44 eggs and the last carton holds two.
+o07	The order is duet, solo, march.	The order is march, duet, solo.
+o08	Zebo starts at 08:05.	Zebo starts at 08:12.
+o09	The order is K, L, M, N.	The order is M, K, L, N.
+o10	Heating takes 21 minutes.	Heating takes 18 minutes.
+o11	Shirin finishes third.	Shirin finishes fourth.
+o12	The order is white, yellow, blue.	The order is white, blue, yellow.
+o13	From top to bottom the order is A, B, C, D.	From top to bottom the order is A, D, B, C.
+o14	Lake is first.	Lake is last.
+o15	The break lasts 15 minutes.	The break lasts 20 minutes.
+o16	Nargiza is second from the front.	Nargiza is sixth from the front.
+o17	The lengths in meters are wood 10, stone 20, iron 30.	The lengths in meters are stone 10, wood 20, iron 30.
+o18	The concert is on Wednesday.	The concert is on Friday.
+r07	Both switches are on.	Only the second switch is on.
+r08	The wooden token is round.	The wooden token is square and fits.
+r09	Malika is trained but lacks permission.	Malika is untrained and lacks permission.
+r10	The seedling is watered and tagged elsewhere.	The seedling is dry and untagged elsewhere.
+r11	Salim has an invitation but no pass.	Salim has neither document.
+r12	An ordinary file was copied.	An urgent file was copied.
+r13	A visitor owns the ceramic mug.	A visitor owns the metal mug and it is allowed.
+r14	The guard is away and the door is open.	The guard is away and the door is closed.
+r15	The package weighs 3 kg.	The package weighs 2 kg.
+r16	Olim is a nonfinalist with a certificate.	Olim is a finalist with a certificate.
+r17	A smooth tile is kept indoors.	A rough tile is kept indoors.
+r18	The green card was returned for another reason.	The recipient kept the green card.
