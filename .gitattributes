@@ -11,3 +11,7 @@ data/paired.jsonl linguist-generated=true
 experiments/replication/raw/*.json linguist-generated=true
 experiments/replication/*.tsv linguist-generated=true
 experiments/replication/contrasts.svg linguist-generated=true
+docs/thresholds.js linguist-generated=true
+data/thresholds.jsonl linguist-generated=true
+experiments/thresholds/raw/*.json linguist-generated=true
+experiments/thresholds/decisions.tsv linguist-generated=true

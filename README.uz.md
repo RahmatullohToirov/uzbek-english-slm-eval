@@ -2,6 +2,8 @@
 
 [Javoblar atlasi](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [English](README.md) · [Misollarni koʻrish](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#dataset) · [JSONL](data/paired.jsonl) · [Yangi natijalar](experiments/replication/summary.md)
 
+[Yangi sinov](experiments/thresholds.md) 16 ta vaziyatdan tuzilgan [256 ta qoʻshimcha misolni](data/thresholds.jsonl) qamrab oladi. Avtobusda 30 nafar yoʻlovchi boʻlsa, “30 tadan ortiq” degan fikr notoʻgʻri, “kamida 30 ta” degan fikr esa toʻgʻri. Son chegaraga teng boʻlganda uchala model konfiguratsiyasi ham har ikki tilda 16 juftlikning birortasida ikkala javobni ham toʻgʻri topa olmadi. [Natijalarni koʻrish](experiments/thresholds/summary.md).
+
 **Model `A. True` deb javob bersa-yu, A varianti “Maʼlumot yetarli emas” degan maʼnoni anglatsa, javobni qanday baholash kerak?** Dastlabki tajribada javob harfi va matni oʻrtasida shunday ziddiyatni kuzatdik. Bu holat boshqa misollarda ham uchrashini tekshirish uchun 48 ta yangi vaziyat tuzdik.
 
 [![SmolLM2 modelining inglizcha va oʻzbekcha javoblari](experiments/atlas.png)](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/)

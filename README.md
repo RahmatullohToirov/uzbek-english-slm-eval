@@ -7,7 +7,7 @@
 
 [![Interactive atlas of SmolLM2 responses in English and Uzbek across four arrangements. Each tile opens a prompt, reply and scores.](experiments/atlas.png)](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/)
 
-The benchmark contains **72 original scenarios** in Uzbek and English. Change the evidence while keeping the claim fixed, move the answer letters, and compare the generated reply with the first-token scores. The atlas includes **7,344 replies** across three model configurations and a separate check with 108 longer continuations.
+The generation studies contain **72 original scenarios** in Uzbek and English. Change the evidence while keeping the claim fixed, move the answer letters, and compare the generated reply with the first-token scores. The atlas includes **7,344 replies** across three model configurations and a separate check with 108 longer continuations.
 
 | Cohort | Scenarios | Labeled cases | Arrangements per case | Responses |
 |---|---:|---:|---:|---:|
@@ -15,6 +15,14 @@ The benchmark contains **72 original scenarios** in Uzbek and English. Change th
 | [Replication](data/replication.tsv) | 48 | 288 | 4 | 3,456 |
 
 [**Download 432 cases as JSONL**](https://raw.githubusercontent.com/RahmatullohToirov/uzbek-english-slm-eval/main/data/paired.jsonl) · [Data card](data/README.md) · [Review workflow](data/review.md) · [Examples for unresolved claims](data/witnesses.tsv)
+
+## Do the models distinguish “more than” from “at least”?
+
+The bus carried 30 passengers. “More than 30” is false. “At least 30” is true. We evaluated **256 additional bilingual cases** from 16 numerical situations with below, equal, above and uncertain evidence. On the equality pairs, each configuration got **0 of 16 pairs** fully correct in each language. Individual claims can still be right.
+
+[Inspect the comparison in the dataset tab](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#dataset) · [Download the cases](data/thresholds.jsonl) · [Read the protocol](experiments/thresholds.md) · [See all results](experiments/thresholds/summary.md)
+
+The new experiment adds 2,304 first-token measurements. It uses forced choices and stays separate from the 7,344 generated replies.
 
 ## Did the conflicts recur?
 
@@ -46,8 +54,9 @@ The [generation report](experiments/responses/summary.md) separates format compl
 | 02 · [Letter placement](experiments/layouts.md) | Move the letters independently of the meanings. Compare blank-prompt calibration. | [3,888 prompts and 54 controls](experiments/layouts/summary.md) |
 | 03 · [Greedy generation](experiments/responses.md) | Let each model generate from the full vocabulary on the same task prompts. | [Per-prompt replies](experiments/responses/decisions.tsv) · [Budget check](experiments/responses/budget.md) |
 | 04 · [Replication](experiments/replication.md) | Repeat a fixed comparison on 48 new scenarios. | [3,456 replies](experiments/replication/decisions.tsv) · [Estimates](experiments/replication/summary.md) |
+| 05 · [Numerical boundaries](experiments/thresholds.md) | Keep the amount fixed and vary whether equality counts. | [2,304 measurements](experiments/thresholds/raw/) · [768 decisions](experiments/thresholds/decisions.tsv) |
 
-The first three studies reuse the 24 pilot scenarios. The fourth uses a disjoint set. The paired bootstrap resamples whole scenarios. The examples are synthetic and AI-assisted. Their translations and labels await independent bilingual review.
+The first three studies reuse the 24 pilot scenarios. The fourth uses a disjoint set. The fifth uses a separate collection of numerical templates. The paired bootstrap resamples whole scenarios. The examples are synthetic and AI-assisted. Their translations and labels await independent bilingual review.
 
 <details>
 <summary><strong>Earlier findings on answer order, quantization and language agreement</strong></summary>

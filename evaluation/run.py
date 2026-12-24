@@ -109,9 +109,10 @@ def open_model(path):
     )
 
 
-def run(name):
+def run(name, items=None):
     path = weights(name)
-    items = cases()
+    if items is None:
+        items = cases()
     with open_model(path) as llm:
         letters = candidates(llm)
         print(name, "A/B/C tokens", letters, flush=True)
@@ -150,10 +151,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name", choices=MODELS)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--thresholds",
+        action="store_true",
+        help="Evaluate the separate numerical boundary suite",
+    )
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Choose a new output path to preserve prior measurements.")
-    result = run(args.name)
+    if args.thresholds:
+        from .thresholds import items
+
+        result = run(args.name, items())
+    else:
+        result = run(args.name)
     raw = json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as handle:

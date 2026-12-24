@@ -516,3 +516,42 @@ byId("export").onclick = () => {
 };
 window.addEventListener("hashchange", render);
 render();
+
+function renderBoundary() {
+  const id = byId("b-scene").value;
+  const lang = byId("b-language").value;
+  const position = byId("b-position").value;
+  const matches = x => x.language === lang && x.position === position;
+  const cases = boundaryData.cases.filter(x => matches(x) && x.scenario_id === id);
+  const rows = boundaryData.results.filter(x => matches(x) && x.scenario === id);
+  byId("b-fact").lang = lang;
+  byId("b-fact").textContent = cases[0].premise;
+  byId("b-results").replaceChildren();
+  for (const c of cases) {
+    const card = element("article");
+    const claim = element("h3", c.hypothesis);
+    claim.lang = lang;
+    card.append(element("span", c.rule + " · gold " + c.label, "eyebrow"), claim);
+    for (const r of rows.filter(x => x.rule === c.rule)) {
+      const line = element("div");
+      line.append(element("span", r.model),
+        element("strong", (r.choice === r.gold ? "✓ " : "× ") + r.choice,
+          r.choice === r.gold ? "right" : "wrong"));
+      card.append(line);
+    }
+    byId("b-results").append(card);
+  }
+}
+for (const c of boundaryData.cases.filter(x => x.language === "en" && x.position === "equal" && x.rule === "strict")) {
+  byId("b-scene").add(new Option(c.scenario_id + " · " + c.premise, c.scenario_id));
+}
+for (const field of ["b-scene", "b-language", "b-position"]) byId(field).onchange = renderBoundary;
+byId("b-export").onclick = () => {
+  const link = element("a");
+  link.download = "thresholds.jsonl";
+  link.href = URL.createObjectURL(new Blob([boundaryData.cases.map(x => JSON.stringify(x)).join("\n") + "\n"],
+    {type:"application/x-ndjson"}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+};
+renderBoundary();

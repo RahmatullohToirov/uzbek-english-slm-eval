@@ -38,6 +38,22 @@ def replication(page):
     fits(page)
     page.locator("#dataset-link").click()
     expect(page.locator("#result-count")).to_contain_text("432 cases")
+    page.locator("#boundary summary").click()
+    expect(page.locator("#b-scene option")).to_have_count(16)
+    expect(page.locator("#b-results .wrong")).to_have_count(4)
+    page.select_option("#b-language", "uz")
+    page.select_option("#b-scene", "b04")
+    page.select_option("#b-position", "uncertain")
+    expect(page.locator("#b-fact")).to_contain_text("7 yoki 9 soat")
+    expect(page.locator("#b-results article")).to_have_count(2)
+    fits(page)
+    with page.expect_download() as download:
+        page.locator("#b-export").click()
+    assert (
+        download.value.path().read_bytes()
+        == (Path(__file__).resolve().parents[1] / "data/thresholds.jsonl").read_bytes()
+    )
+    page.locator("#boundary summary").click()
     if page.viewport_size["width"] == 1360:
         with page.expect_download() as full:
             page.locator("#export").click()

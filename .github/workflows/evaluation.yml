@@ -43,6 +43,10 @@ jobs:
           diff -ru --exclude=raw experiments/replication reproduced/replication
           python -m evaluation.explorer --output reproduced/data.js
           cmp docs/data.js reproduced/data.js
+          python -m evaluation.thresholds
+          diff -ru --exclude=raw experiments/thresholds reproduced/thresholds
+          cmp data/thresholds.jsonl reproduced/thresholds.jsonl
+          cmp docs/thresholds.js reproduced/thresholds.js
       - name: Check style
         if: matrix.python == '3.11'
         run: |

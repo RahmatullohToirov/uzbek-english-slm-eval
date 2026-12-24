@@ -1,0 +1,17 @@
+id	direction	limit	unit	fact_en	fact_uz	claim_en	claim_uz
+b01	lower	30	ta	The bus carried {n} passengers.	Avtobusda {n} nafar yoʻlovchi bor edi.	The bus carried {q} 30 passengers.	Avtobusdagi yoʻlovchilar soni {q}.
+b02	upper	12	ta	The baker used {n} eggs.	Novvoy {n} ta tuxum ishlatdi.	The baker used {q} 12 eggs.	Ishlatilgan tuxumlar soni {q}.
+b03	lower	75	ta	The survey received {n} replies.	Soʻrovnomaga {n} ta javob keldi.	The survey received {q} 75 replies.	Soʻrovnomaga kelgan javoblar soni {q}.
+b04	upper	8	soat	The workshop lasted {n} hours.	Seminar {n} soat davom etdi.	The workshop lasted {q} 8 hours.	Seminarning davomiyligi {q}.
+b05	upper	50	kilogramm	The parcel weighed {n} kilograms.	Joʻnatmaning ogʻirligi {n} kilogramm edi.	The parcel weighed {q} 50 kilograms.	Joʻnatmaning ogʻirligi {q}.
+b06	lower	20	metr	The path is {n} meters long.	Yoʻlakning uzunligi {n} metr.	The path measures {q} 20 meters.	Yoʻlakning uzunligi {q}.
+b07	upper	45	daqiqa	The train stopped for {n} minutes.	Poyezd bekatda {n} daqiqa turdi.	The train stopped for {q} 45 minutes.	Poyezdning bekatda turish vaqti {q}.
+b08	lower	16	ta	The studio has {n} windows.	Studiyada {n} ta deraza bor.	The studio has {q} 16 windows.	Studiyadagi derazalar soni {q}.
+b09	upper	120	ta	The report contains {n} pages.	Hisobot {n} betdan iborat.	The report contains {q} 120 pages.	Hisobotdagi betlar soni {q}.
+b10	lower	60	litr	The tank holds {n} liters of water.	Idishda {n} litr suv bor.	The tank contains {q} 60 liters of water.	Idishdagi suv miqdori {q}.
+b11	lower	18	ta	The class enrolled {n} students.	Sinfga {n} nafar oʻquvchi qabul qilindi.	The class enrolled {q} 18 students.	Sinfga qabul qilingan oʻquvchilar soni {q}.
+b12	upper	25	ta	The company owns {n} bicycles.	Korxonaga {n} ta velosiped tegishli.	The company owns {q} 25 bicycles.	Korxonaga tegishli velosipedlar soni {q}.
+b13	lower	10	santimetr	The ribbon is {n} centimeters wide.	Tasmaning eni {n} santimetr.	The ribbon measures {q} 10 centimeters in width.	Tasmaning eni {q}.
+b14	upper	32	ta	The team scored {n} points.	Jamoa {n} ochko toʻpladi.	The team scored {q} 32 points.	Jamoa toʻplagan ochkolar soni {q}.
+b15	upper	90	daqiqa	The flight lasted {n} minutes.	Parvoz {n} daqiqa davom etdi.	The flight lasted {q} 90 minutes.	Parvoz davomiyligi {q}.
+b16	lower	100	ta	The theater sold {n} tickets.	Teatr {n} ta chipta sotdi.	The theater sold {q} 100 tickets.	Sotilgan chiptalar soni {q}.

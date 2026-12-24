@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the benchmark and specify the Git revision, model file and evaluation protocol."
 title: "Uzbek–English Small Language Model Evaluation"
 type: software
+version: "0.1.0"
+date-released: 2026-12-24
 authors:
   - family-names: Toirov
     given-names: Rahmatulloh

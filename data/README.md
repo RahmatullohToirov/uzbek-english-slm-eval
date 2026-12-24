@@ -59,3 +59,7 @@ The export checks coverage, skill and label balance, distinct premises, stable c
 - Synthetic examples can reward overlap, negation cues or recurring story structures. These scores describe the supplied tasks and prompts. They cannot establish general language proficiency or performance on unrestricted text generation.
 
 The original dataset is released under the [MIT license](../LICENSE). Report the cohort, repository revision, scoring protocol and model checkpoint when publishing results. [Citation metadata](../CITATION.cff) is included.
+
+## Numerical boundaries
+
+The [threshold extension](thresholds.jsonl) adds 256 cases from [16 templates](thresholds.tsv) separately from the 432 original cases. Its key is `(scenario_id, language, position, rule)`. Each threshold appears with evidence just below, exactly at, just above or straddling the boundary. The `values` array lists all possible amounts. Use only `premise` and `hypothesis` for inference. Keep all 16 versions of a situation together when splitting data. Labels follow the numeric comparison. Wording and translations remain provisional. See the [protocol](../experiments/thresholds.md) for counts and limitations.
