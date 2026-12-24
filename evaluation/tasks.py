@@ -81,11 +81,13 @@ def cases(path=DATA):
     return result
 
 
-def prompt(case, rotation):
+def prompt(case, rotation, letters=LETTERS):
+    if sorted(letters) != list(LETTERS):
+        raise ValueError("Expected a permutation of ABC")
     options = dict(zip(LABELS, OPTIONS[case.lang]))
     choices = "\n".join(
         f"{letter}. {options[label]}"
-        for letter, label in zip(LETTERS, ORDERS[rotation])
+        for letter, label in zip(letters, ORDERS[rotation])
     )
     facts, claim = ("Facts", "Claim") if case.lang == "en" else ("Maʼlumot", "Fikr")
     user = f"{facts}: {case.facts}\n{claim}: {case.claim}\n{choices}"

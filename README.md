@@ -1,13 +1,23 @@
 # Uzbek–English Small Language Model Evaluation
 
 [![Evaluation](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/actions/workflows/evaluation.yml/badge.svg)](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/actions/workflows/evaluation.yml)
-[Oʻzbekcha](README.uz.md) · [Data card](data/README.md) · [Results](results/summary.md) · [Case decisions](results/decisions.tsv) · [Raw logits](results/raw/)
+[**Try the answer order explorer**](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [Oʻzbekcha](README.uz.md) · [Data card](data/README.md) · [Pilot results](results/summary.md) · [Follow-up study](experiments/layouts.md)
 
 **Can two languages get similar accuracy for completely different reasons?** In this pilot, Qwen2.5 0.5B Q8 scored 33.3% in English and 34.7% in Uzbek. Yet it chose the same judgment in just **6 of 72** matched cases. After averaging across answer orders, it classified every English claim as supported and 66 Uzbek claims as unknown.
 
 ![Predicted labels and accuracy for three model configurations on the same English and Uzbek cases](results/accuracy.svg)
 
 The benchmark tests whether a small language model follows changing evidence. Each of 24 original scenarios has one claim, three evidence variants and two languages. Each case is presented in three answer orders. Across three model configurations this yields **1,296 scored prompts**, with 24 scenario groups as the units of the paired analysis.
+
+## Is it the letter A or the first row?
+
+[Move A to the bottom](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#n02/uz/refuted/smol-q8/BCA/0) while the answer meanings stay in place. In the original experiment, A was always first. The follow-up independently rotates letters and meanings, giving nine arrangements of every case.
+
+SmolLM2 ranked A above B and C in **419 of 432 Uzbek prompts** where A was on the second or third row. But when we checked the full vocabulary across all 648 Uzbek prompts, a bare answer letter ranked first just **9 times**. The other 639 had `Ma` as the highest-scoring token. A prefix alone cannot establish the full response.
+
+![How often the highest-scoring first token was one of A, B or C in English and Uzbek](experiments/layouts/first-tokens.svg)
+
+The [new study](experiments/layouts.md) includes 3,888 task presentations, of which 1,296 are exact pilot controls, and 54 blank prompts for calibration. The controls reproduced every saved candidate logit. Subtracting the blank scores changed individual judgments, but all six [paired accuracy intervals](experiments/layouts/summary.md) included zero.
 
 ## A change of one person
 
@@ -38,12 +48,17 @@ Python 3.11 or later is sufficient. The saved score files contain three first-to
 git clone https://github.com/RahmatullohToirov/uzbek-english-slm-eval.git
 cd uzbek-english-slm-eval
 python3 -m evaluation.inspect n02
-python3 -m evaluation.report
-diff -ru --exclude=raw results reproduced
+python3 -m evaluation.report --output reproduced/pilot
+diff -ru --exclude=raw results reproduced/pilot
+python3 -m evaluation.study
+python3 -m evaluation.explorer --output reproduced/data.js
+cmp docs/data.js reproduced/data.js
 python3 -m unittest discover -s tests -v
 ```
 
-[GitHub Actions](.github/workflows/evaluation.yml) verifies replay and tests on Python 3.11 and 3.13. Timing observations come from the recorded inference run. Replaying them does not benchmark your machine.
+Open `docs/index.html` offline to explore the saved scores. The [follow-up protocol](experiments/layouts.md#fresh-inference) includes separate commands for fresh runs. The pilot’s [per-case table](results/decisions.tsv) and [raw logits](results/raw/) remain available.
+
+[GitHub Actions](.github/workflows/evaluation.yml) verifies replay on Python 3.11 and 3.13 and exercises the explorer in Chromium. Timing observations come from the recorded inference run. Replaying them does not benchmark your machine.
 
 ## Run the models locally
 
@@ -75,7 +90,7 @@ python -m evaluation.run qwen-q4 --output fresh/raw/qwen-q4.json
 python -m evaluation.report --input fresh/raw --output fresh
 ```
 
-## How the evaluation works
+## How the original pilot works
 
 ```mermaid
 flowchart LR
@@ -91,7 +106,7 @@ flowchart LR
 The task follows the three-way inference framing used in [XNLI](https://aclanthology.org/D18-1269/). This project supplies its own examples. The [study of option order by Pezeshkpour and Hruschka](https://aclanthology.org/2024.findings-naacl.130/) motivates reporting answer-order sensitivity.
 
 1. **Change the evidence.** Keep the claim and context fixed. Present a single continuation that supports the claim, refutes it or leaves it unresolved. Skills cover lookup, quantity, ordering and rule application.
-2. **Rotate the options.** Cycle the three meanings through A, B and C. Each meaning occupies each position once. The other three permutations are untested. Both models receive the same explicit ChatML structure, with instructions and options in the task language.
+2. **Rotate the options.** Cycle the three meanings through A, B and C. Each meaning occupies each position once. The other three meaning permutations are untested. The follow-up varies the displayed letter order independently. Both models receive the same explicit ChatML structure, with instructions and options in the task language.
 3. **Score the candidate letters.** At the first assistant position, read the logits for the three single-token letters. Remap them to meanings before averaging across rotations. The highest mean wins. Exact ties count as incorrect. This procedure measures preference among three candidates. It does not test whether unconstrained generation would begin with a letter.
 4. **Check consistency.** Report both the fixed-order result and the average-logit decision. The stability metric requires identical meanings in all three rotations. A complete scenario requires three correct evidence judgments.
 5. **Keep cases paired.** Resample scenario IDs 5,000 times with seed 42. Keep translations, evidence variants and model comparisons together. The intervals describe sensitivity to this small scenario mix. They exclude uncertainty from translations, prompt design and hardware.

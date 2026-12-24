@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 417" role="img">
+<title>How often A, B or C ranked first across the entire vocabulary</title>
+<rect width="100%" height="100%" rx="15" fill="#f7f7fb"/>
+<g font-family="system-ui, sans-serif" fill="#202037">
+<text x="26" y="39" font-size="23" font-weight="700">Did an answer letter rank first?</text>
+<text x="26" y="67" font-size="15">Top next token across the vocabulary · all nine arrangements</text>
+<text x="25" y="127" font-size="17" font-weight="600">Qwen2.5 0.5B Q8</text>
+<text x="221" y="110" font-size="14">EN</text>
+<rect x="258" y="93" width="462" height="23" rx="3" fill="#e0e1ed"/>
+<rect x="258" y="93" width="462.00" height="23" rx="3" fill="#4934b2"/>
+<text x="740" y="110" font-size="15">648 / 648</text>
+<text x="907" y="110" font-size="16" text-anchor="end" font-weight="600">100.0%</text>
+<text x="221" y="143" font-size="14">UZ</text>
+<rect x="258" y="126" width="462" height="23" rx="3" fill="#e0e1ed"/>
+<rect x="258" y="126" width="367.18" height="23" rx="3" fill="#087362"/>
+<text x="740" y="143" font-size="15">515 / 648</text>
+<text x="907" y="143" font-size="16" text-anchor="end" font-weight="600">79.5%</text>
+<text x="25" y="217" font-size="17" font-weight="600">Qwen2.5 0.5B Q4</text>
+<text x="221" y="200" font-size="14">EN</text>
+<rect x="258" y="183" width="462" height="23" rx="3" fill="#e0e1ed"/>
+<rect x="258" y="183" width="462.00" height="23" rx="3" fill="#4934b2"/>
+<text x="740" y="200" font-size="15">648 / 648</text>
+<text x="907" y="200" font-size="16" text-anchor="end" font-weight="600">100.0%</text>
+<text x="221" y="233" font-size="14">UZ</text>
+<rect x="258" y="216" width="462" height="23" rx="3" fill="#e0e1ed"/>
+<rect x="258" y="216" width="407.81" height="23" rx="3" fill="#087362"/>
+<text x="740" y="233" font-size="15">572 / 648</text>
+<text x="907" y="233" font-size="16" text-anchor="end" font-weight="600">88.3%</text>
+<text x="25" y="307" font-size="17" font-weight="600">SmolLM2 360M Q8</text>
+<text x="221" y="290" font-size="14">EN</text>
+<rect x="258" y="273" width="462" height="23" rx="3" fill="#e0e1ed"/>
+<rect x="258" y="273" width="462.00" height="23" rx="3" fill="#4934b2"/>
+<text x="740" y="290" font-size="15">648 / 648</text>
+<text x="907" y="290" font-size="16" text-anchor="end" font-weight="600">100.0%</text>
+<text x="221" y="323" font-size="14">UZ</text>
+<rect x="258" y="306" width="462" height="23" rx="3" fill="#e0e1ed"/>
+<rect x="258" y="306" width="6.42" height="23" rx="3" fill="#087362"/>
+<text x="740" y="323" font-size="15">9 / 648</text>
+<text x="907" y="323" font-size="16" text-anchor="end" font-weight="600">1.4%</text>
+<text x="26" y="394" font-size="14">A letter may still give the wrong answer. Other tokens can begin a word, whitespace or an explanation.</text>
+</g></svg>

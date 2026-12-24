@@ -27,12 +27,32 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Recompute the results from logits without model downloads
         run: |
-          python -m evaluation.report
-          diff -ru --exclude=raw results reproduced
+          python -m evaluation.report --output reproduced/pilot
+          diff -ru --exclude=raw results reproduced/pilot
           python -m evaluation.inspect n02
+      - name: Verify controls, report and explorer data
+        run: |
+          python -m evaluation.study --output reproduced/layouts
+          diff -ru --exclude=raw --exclude=tokens.json experiments/layouts reproduced/layouts
+          python -m evaluation.explorer --output reproduced/data.js
+          cmp docs/data.js reproduced/data.js
       - name: Check style
         if: matrix.python == '3.11'
         run: |
           python -m pip install ruff==0.14.10
           ruff check evaluation tests
           ruff format --check evaluation tests
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install playwright==1.50.0
+      - run: python -m playwright install chromium --only-shell
+      - run: python tests/browser_explorer.py

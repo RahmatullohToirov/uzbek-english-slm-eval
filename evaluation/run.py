@@ -36,9 +36,9 @@ def candidates(llm):
     return ids
 
 
-def evaluate_case(llm, case, letters):
+def evaluate_case(llm, case, letters, layout=LETTERS, *, diagnostics=False):
     """Evaluate the shared prefix once. Each option arrangement starts at its end."""
-    texts = [prompt(case, r) for r in range(len(ORDERS))]
+    texts = [prompt(case, r, layout) for r in range(len(ORDERS))]
     variants = [encode(llm, text) for text in texts]
     prefix = next(i for i, values in enumerate(zip(*variants)) if len(set(values)) > 1)
     llm.reset()
@@ -57,6 +57,19 @@ def evaluate_case(llm, case, letters):
                 "logits": [float(logits[i]) for i in letters],
             }
         )
+        if diagnostics:
+            import numpy as np
+
+            # Copy summary statistics before the next eval overwrites the buffer.
+            vocab = np.ctypeslib.as_array(logits, shape=(llm.n_vocab(),))
+            best = int(vocab.argmax())
+            if not np.isfinite(vocab[best]):
+                raise ValueError("Invalid vocabulary logits")
+            shifted = vocab.astype(np.float64) - float(vocab[best])
+            rows[-1].update(
+                top_id=best,
+                log_z=float(vocab[best] + np.log(np.exp(shifted).sum())),
+            )
     return rows
 
 
@@ -78,12 +91,10 @@ def measure(llm, items):
     return measurements
 
 
-def run(name):
+def open_model(path):
     from llama_cpp import Llama
 
-    path = weights(name)
-    items = cases()
-    with closing(
+    return closing(
         Llama(
             model_path=str(path),
             n_ctx=CONTEXT,
@@ -95,7 +106,13 @@ def run(name):
             seed=42,
             verbose=False,
         )
-    ) as llm:
+    )
+
+
+def run(name):
+    path = weights(name)
+    items = cases()
+    with open_model(path) as llm:
         letters = candidates(llm)
         print(name, "A/B/C tokens", letters, flush=True)
         rows = []

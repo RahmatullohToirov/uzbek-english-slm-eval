@@ -19,8 +19,20 @@ From a clean checkout with Python 3.11 or later, run the following commands.
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 -m evaluation.report
-diff -ru --exclude=raw results reproduced
+python3 -m evaluation.report --output reproduced/pilot
+diff -ru --exclude=raw results reproduced/pilot
+python3 -m evaluation.study
+diff -ru --exclude=raw --exclude=tokens.json experiments/layouts reproduced/layouts
+python3 -m evaluation.explorer --output reproduced/data.js
+cmp docs/data.js reproduced/data.js
+```
+
+The optional [explorer check](tests/browser_explorer.py) loads the local HTML, switches models, language, evidence and arrangement, then verifies the selected cells and link state. It runs at four screen widths.
+
+```bash
+python3 -m pip install playwright==1.50.0
+python3 -m playwright install chromium --only-shell
+python3 tests/browser_explorer.py
 ```
 
 Style checks use `ruff==0.14.10`. Run `ruff check evaluation tests` and `ruff format --check evaluation tests`. See the [inference guide](README.md#run-the-models-locally) to generate fresh model measurements.

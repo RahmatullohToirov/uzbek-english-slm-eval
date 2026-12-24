@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Move A, B and C independently of their meanings across 72 English and Uzbek cases. Inspect Qwen2.5 and SmolLM2 scores and first-token behavior.">
+  <title>Answer order · Uzbek–English model evaluation</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap mast">
+    <a href="#" class="brand">
+      <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#4132aa"/>
+        <path d="M8 10h19M8 18h13M8 26h7" stroke="white" stroke-width="4"/>
+        <circle cx="26" cy="25" r="4" fill="#bff9dd"/>
+      </svg> Uzbek–English <span>/</span> SLM evaluation
+    </a>
+    <nav><a href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval/blob/main/experiments/layouts/summary.md">Full results ↗</a>
+      <a class="repo" href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval">GitHub ↗</a></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow">Answer order experiment</p><h1>Does the model follow the letter?</h1></div>
+      <p>Move the letters while keeping the answers in place. Then rotate the answers and see what changes.</p>
+    </div>
+    <div class="controls">
+      <div>
+        <label for="scenario">Scenario</label>
+        <div class="steps">
+          <button id="prev" aria-label="Previous scenario">←</button>
+          <select id="scenario"></select>
+          <button id="next" aria-label="Next scenario">→</button>
+        </div>
+      </div>
+      <div><span class="label" id="lang-label">Prompt language</span>
+        <div role="group" aria-labelledby="lang-label" id="lang" class="toggle">
+          <button data-value="uz">Uzbek</button><button data-value="en">English</button>
+        </div>
+      </div>
+      <div><label for="model">Model</label><select id="model"></select></div>
+      <button id="reset">Reset</button>
+    </div>
+    <section class="grid">
+      <div>
+        <article class="question">
+          <div class="line">
+            <h2 id="scenario-title"></h2>
+            <span id="counter"></span>
+          </div>
+          <div class="label" id="facts-label">Change the evidence</div>
+          <div id="variants" class="toggle" role="group" aria-labelledby="facts-label">
+            <button data-value="supported">Supports</button>
+            <button data-value="refuted">Refutes</button>
+            <button data-value="unknown">Insufficient</button>
+          </div>
+          <p class="facts" id="facts"></p>
+          <p class="label">Claim</p>
+          <p class="claim" id="claim"></p>
+          <details><summary id="translation-title"></summary><p id="translation"></p></details>
+        </article>
+        <article class="matrix">
+          <div class="line"><h2>All nine arrangements</h2><span>Top letter</span></div>
+          <div class="headings" aria-hidden="true"><span>ABC</span><span>BCA</span><span>CAB</span></div>
+          <div id="matrix"></div>
+          <p id="consistency"></p>
+        </article>
+      </div>
+      <article class="prediction panel">
+        <div class="line"><h2>Compare answer choices</h2><span>Saved scores</span></div>
+        <div class="reorder">
+          <div class="toggle" id="layout" role="group" aria-label="Letter order"></div>
+          <button id="rotate">Rotate meanings ↻</button>
+        </div>
+        <div class="line small"><span>Prompt order</span><span>Share among A, B and C</span></div>
+        <div id="choices"></div>
+        <div id="verdict" aria-live="polite"></div>
+        <aside>
+          <h3>Beyond the three letters</h3>
+          <p id="vocab"></p><p id="first-token"></p>
+        </aside>
+        <div class="line"><h3>Combined judgments</h3><span>Across prompts</span></div>
+        <div id="pooled"></div>
+        <details>
+          <summary>How are these scores calculated?</summary>
+          <p>The bars divide the next-token probability of each letter by the total for A, B and C. They can look decisive even if the model put little probability on these letters.</p>
+          <p>For a combined judgment, each letter’s logit is mapped to its meaning before averaging. The ABC result uses three prompts. The full grid uses nine. Calibration subtracts the matching score with both facts and claim replaced by three dots.</p>
+          <p>The highest-scoring first token tells us how a response could start. The experiment does not generate the rest of the response.</p>
+        </details>
+      </article>
+    </section>
+    <section class="aggregate panel">
+      <div class="line"><h2>When A moves out of first place</h2><span id="scope"></span></div>
+      <p id="aggregate-text"></p>
+      <div id="aggregate-bars"></div>
+      <a href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval/blob/main/experiments/layouts.md">Read the study design ↗</a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Research pilot · 24 scenarios · 72 cases per language<br>AI-assisted examples and judgments await independent bilingual review.</p>
+    <a href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval/blob/main/data/README.md">Data card ↗</a>
+  </footer>
+  <noscript>Enable JavaScript to explore the recorded model scores or follow the full results link above.</noscript>
+</body>
+</html>
