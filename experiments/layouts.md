@@ -4,6 +4,8 @@
 
 In the original [three-order pilot](../results/summary.md), SmolLM2 gave A the highest score among A, B and C on 215 of 216 Uzbek prompts. The text assigned to A changed, but A always occupied the first row. This follow-up moves the letter independently of the meaning.
 
+The [generation follow-up](responses.md) decodes these same prompts and compares the first token with each complete response.
+
 ## One example
 
 A hall has 30 seats and the group has 30 people. The claim says that the group is larger than the seating capacity. The evidence refutes it. Here are the three Uzbek arrangements with the meaning order held fixed.

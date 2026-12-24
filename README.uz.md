@@ -1,6 +1,22 @@
 # Kichik til modellarini oʻzbek va ingliz tillarida baholash
 
-[Interaktiv tajriba](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [English](README.md) · [Maʼlumotlar](data/scenarios.tsv) · [Toʻliq natijalar](results/summary.md) · [Har bir misol boʻyicha javoblar](results/decisions.tsv)
+[Javoblar atlasi](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [English](README.md) · [Maʼlumotlar](data/scenarios.tsv) · [Natijalar](experiments/responses/summary.md) · [Har bir javob](experiments/responses/decisions.tsv)
+
+**Modeldan faqat bitta harf bilan javob berish soʻralsa, u nima yozadi?** SmolLM2 ingliz tilidagi 648 ta javobning barchasini A, B yoki C bilan boshladi. Ammo atigi 100 ta javob birgina harfdan iborat edi. SmolLM2 modelining 18 ta va Qwen Q4 modelining 24 ta javobida harf va unga qoʻshib yozilgan matn turli variantlarni bildirgan. Bu 42 ta javobning barchasida model `A. True` deb yozgan, holbuki A varianti “Maʼlumot yetarli emas” degan maʼnoni anglatgan.
+
+[![SmolLM2 modelining inglizcha va oʻzbekcha javoblari](experiments/atlas.png)](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/)
+
+## Modelning javobini qanday baholaymiz?
+
+24 ta vaziyat, har biriga uch xil dalil, ikki til va javob variantlarining toʻqqiz xil tartibi birgalikda 1 296 ta soʻrovni tashkil qiladi. Uchta model konfiguratsiyasidan jami 3 888 ta javob olindi. Har bir katakni tanlab, soʻrovni, javobni va birinchi token uchun berilgan ballarni koʻrish mumkin.
+
+- [Kutubxona haqidagi misolda](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f04/en/supported/smol-q8/CAB/1) model `A. True` deb yozdi. Ammo A varianti “Maʼlumot yetarli emas”, B esa “Toʻgʻri” degan javob edi.
+- SmolLM2 oʻzbek tilidagi 648 ta soʻrovning barchasida 24 qadamlik chegaraga yetdi. 467 ta javobda model soʻrovning boshini aynan takrorladi. [Qoʻshimcha tekshiruvda](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f01/uz/refuted/smol-q8/ABC/0) toʻrtta vaziyatga oid 108 ta soʻrov uchun chegara 96 qadamgacha uzaytirildi. 40 ta javob yakunlandi, ammo ularning hech biri faqat bitta harfdan iborat boʻlmadi.
+- Qwen2.5 0.5B Q8 ingliz tilida birorta ham javobni faqat bitta harf bilan bermadi. Toʻgʻri harf va unga mos variant matni birga yozilgan javoblar ham qabul qilinganda aniqlik 32,9% boʻldi.
+
+Kengaytirilgan baholash qoidasi va uzunroq javoblar bilan oʻtkazilgan tekshiruv dastlabki natijalarni koʻrgandan keyin qoʻshildi. [Tajriba tafsilotlari](experiments/responses.md) va [qoʻshimcha tekshiruv](experiments/responses/budget.md) ingliz tilida berilgan.
+
+## Dastlabki tajribada tillar orasidagi farq
 
 **Ikki tilda aniqlik deyarli teng boʻlsa, model bir xil xulosaga keladimi?** Ushbu tajribada Qwen2.5 0.5B Q8 ingliz tilida 33,3%, oʻzbek tilida 34,7% aniqlikka erishdi. Ammo 72 ta juft misoldan atigi 6 tasida ikki tildagi javoblar mazmunan bir xil boʻldi.
 
@@ -26,7 +42,7 @@ Har bir misolda javob variantlari uch xil tartibda beriladi. Har bir xulosa bir 
 - Qwen Q8 oʻzbek tilidagi 72 ta misoldan 66 tasida “Maʼlumot yetarli emas” degan xulosaga keldi. Aslida bunday misollar 24 ta edi.
 - Qwen Q4 va Q8 versiyalarining oʻzbekcha javoblari 7 ta misolda farq qildi.
 
-Natijalar kichik sunʼiy toʻplam va bitta soʻrov shakliga tegishli. Matnlar, tarjimalar va javoblar sunʼiy intellekt yordamida tayyorlangan. Ularni ikki tilni biladigan mustaqil mutaxassislar hali tekshirmagan. Tajribada modelning uchta variant orasidagi tanlovi baholanadi.
+Natijalar kichik sunʼiy toʻplam va bitta soʻrov shakliga tegishli. Matnlar, tarjimalar va javoblar sunʼiy intellekt yordamida tayyorlangan. Ularni ikki tilni biladigan mustaqil mutaxassislar hali tekshirmagan. Dastlabki tajribada modelning uchta variant orasidagi tanlovi baholanadi.
 
 ## Model A harfini tanlaydimi yoki birinchi qatorni?
 
@@ -44,6 +60,10 @@ Python 3.11 yoki undan yangi versiya yetarli. Saqlangan ballar asosida ishlash u
 python3 -m evaluation.inspect n02 --prompts
 python3 -m evaluation.report --output reproduced/pilot
 python3 -m evaluation.study
+python3 -m evaluation.responses
+python3 -m evaluation.budget
+python3 -m evaluation.explorer --output reproduced/data.js
+cmp docs/data.js reproduced/data.js
 python3 -m unittest discover -s tests -v
 ```
 

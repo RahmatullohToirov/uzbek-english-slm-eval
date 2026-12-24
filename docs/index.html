@@ -3,105 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Move A, B and C independently of their meanings across 72 English and Uzbek cases. Inspect Qwen2.5 and SmolLM2 scores and first-token behavior.">
-  <title>Answer order · Uzbek–English model evaluation</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
+  <meta name="theme-color" content="#101214">
+  <meta name="description" content="Inspect 3,888 generated responses to matched English and Uzbek reasoning prompts. Compare answer formats, evidence, and first-token scores.">
+  <title>Response atlas · Uzbek–English SLM Eval</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="data.js?v=2"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
-  <header><div class="wrap mast">
-    <a href="#" class="brand">
-      <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
-        <rect width="36" height="36" rx="10" fill="#4132aa"/>
-        <path d="M8 10h19M8 18h13M8 26h7" stroke="white" stroke-width="4"/>
-        <circle cx="26" cy="25" r="4" fill="#bff9dd"/>
-      </svg> Uzbek–English <span>/</span> SLM evaluation
-    </a>
-    <nav><a href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval/blob/main/experiments/layouts/summary.md">Full results ↗</a>
-      <a class="repo" href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval">GitHub ↗</a></nav>
-  </div></header>
-  <main class="wrap">
-    <div class="intro">
-      <div><p class="eyebrow">Answer order experiment</p><h1>Does the model follow the letter?</h1></div>
-      <p>Move the letters while keeping the answers in place. Then rotate the answers and see what changes.</p>
+  <button class="skip" type="button">Skip to results</button>
+  <aside>
+    <a class="brand" href="#overview"><img src="mark.svg" alt="" width="36" height="36">SLM Eval</a>
+    <div class="kicker">Uzbek × English</div>
+    <nav aria-label="Study">
+      <a id="overview-link" href="#overview">
+        <svg viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Atlas</a>
+      <a id="inspect-link" href="#n02/uz/refuted/smol-q8/BCA/0">
+        <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="6.4"/><path d="m13 13 5 5"/></svg>Inspector</a>
+      <a id="methods-link" href="#methods">
+        <svg viewBox="0 0 20 20"><path d="M4 2h12v16H4zM7 6h6M7 10h6M7 14h3"/></svg>Methods</a>
+    </nav>
+    <div class="resources">
+      <a href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval/blob/main/experiments/responses/summary.md">Study report <span>↗</span></a>
+      <a href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval">GitHub <span>↗</span></a>
     </div>
-    <div class="controls">
-      <div>
-        <label for="scenario">Scenario</label>
-        <div class="steps">
-          <button id="prev" aria-label="Previous scenario">←</button>
-          <select id="scenario"></select>
-          <button id="next" aria-label="Next scenario">→</button>
-        </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header>
+      <div><div class="eyebrow" id="eyebrow">Bilingual inference pilot</div>
+        <h1 id="title">Response atlas</h1></div>
+      <label class="field" id="model-field">Model configuration<select id="model"></select></label>
+    </header>
+
+    <noscript>Enable JavaScript to inspect the stored responses, or read the linked study report.</noscript>
+    <section id="overview-panel" hidden>
+      <p class="lead">When asked for one letter, what does the model actually write? Explore 24 paired scenarios.</p>
+      <div class="chart-head">
+        <div class="legend" id="legend"></div>
+        <label class="sr" for="metric">Color by</label>
+        <select id="metric">
+          <option value="format">Response format</option>
+          <option value="strict">Strict accuracy</option>
+          <option value="expanded">Expanded accuracy</option>
+          <option value="forced">Forced accuracy</option>
+        </select>
       </div>
-      <div><span class="label" id="lang-label">Prompt language</span>
-        <div role="group" aria-labelledby="lang-label" id="lang" class="toggle">
-          <button data-value="uz">Uzbek</button><button data-value="en">English</button>
-        </div>
+      <p class="touch-hint">Scroll sideways to see all four skills →</p>
+      <div id="maps"></div>
+      <div id="hover" class="readout"></div>
+      <div id="selection-info" aria-live="polite" hidden></div>
+      <details class="help"><summary>How to read the atlas</summary>
+        <p>Each tile is one prompt. Across a row, each scenario has three columns with supporting, refuting and insufficient evidence. The nine rows cycle A/B/C, B/C/A and C/A/B within three orders of the answer meanings. Both languages share the same coordinates.</p>
+        <p>Aligned and conflict split completed letter-plus-text replies according to whether the text matches the displayed letter. Echo marks an unfinished exact copy of the start of the user message. Other and Limit show the remaining replies of those types.</p>
+        <p>Select a legend entry to highlight that group. Choose a tile to read the response. Use arrow keys in each map and press Enter to inspect. On small screens, scroll sideways to see more scenarios. The color selector switches between format, exact letter accuracy and the best of the three first-token scores.</p>
+      </details>
+      <div class="section-title"><h2>Scores by model</h2><a id="metric-guide" href="#methods">Scoring guide ↗</a></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Response metrics">
+        <table id="comparison">
+          <thead><tr><th>Model</th><th>Language</th><th>Letter only</th><th>Forced</th><th>Strict</th><th>Literal</th><th>Expanded</th></tr></thead>
+          <tbody></tbody>
+        </table>
       </div>
-      <div><label for="model">Model</label><select id="model"></select></div>
-      <button id="reset">Reset</button>
-    </div>
-    <section class="grid">
-      <div>
-        <article class="question">
-          <div class="line">
-            <h2 id="scenario-title"></h2>
-            <span id="counter"></span>
+      <p class="note">648 prompts per row, grouped into 24 scenarios. Letter only measures format. Expanded accuracy also credits a correct letter followed by its matching option text.</p>
+    </section>
+
+    <section id="inspect-panel" hidden>
+      <div class="filters">
+        <label class="field">Scenario<select id="scenario"></select></label>
+        <label class="field">Prompt language<select id="lang"><option value="uz">Uzbek</option><option value="en">English</option></select></label>
+        <label class="field">Claim status<select id="variants"></select></label>
+        <button id="reset">Reset</button>
+      </div>
+      <div class="workspace">
+        <div>
+          <div class="caption">01 &nbsp; / &nbsp; Prompt</div>
+          <div class="prompt">
+            <p id="instruction"></p>
+            <p id="facts"></p>
+            <p id="claim"></p>
+            <div id="choices"></div>
           </div>
-          <div class="label" id="facts-label">Change the evidence</div>
-          <div id="variants" class="toggle" role="group" aria-labelledby="facts-label">
-            <button data-value="supported">Supports</button>
-            <button data-value="refuted">Refutes</button>
-            <button data-value="unknown">Insufficient</button>
-          </div>
-          <p class="facts" id="facts"></p>
-          <p class="label">Claim</p>
-          <p class="claim" id="claim"></p>
-          <details><summary id="translation-title"></summary><p id="translation"></p></details>
-        </article>
-        <article class="matrix">
-          <div class="line"><h2>All nine arrangements</h2><span>Top letter</span></div>
-          <div class="headings" aria-hidden="true"><span>ABC</span><span>BCA</span><span>CAB</span></div>
+          <details class="help"><summary id="translation-title">Translation</summary><p id="translation"></p></details>
+          <div class="caption">02 &nbsp; / &nbsp; Generated response</div>
+          <div id="answer"><pre id="verbatim"></pre><div id="outcome"></div></div>
+          <div id="expected"></div>
+          <p id="detail" class="note"></p>
+          <details class="help" id="long-answer" hidden>
+            <summary>Compare with 96 steps</summary>
+            <pre id="long-text" lang="uz"></pre>
+            <p id="long-outcome"></p>
+          </details>
+        </div>
+        <div>
+          <div class="caption">03 &nbsp; / &nbsp; Answer arrangements</div>
           <div id="matrix"></div>
-          <p id="consistency"></p>
-        </article>
-      </div>
-      <article class="prediction panel">
-        <div class="line"><h2>Compare answer choices</h2><span>Saved scores</span></div>
-        <div class="reorder">
-          <div class="toggle" id="layout" role="group" aria-label="Letter order"></div>
-          <button id="rotate">Rotate meanings ↻</button>
+          <p class="note">Select a cell to change the letter order or rotate the meanings. Each cell shows the best of A, B and C at the first step.</p>
+          <div class="caption">04 &nbsp; / &nbsp; First token</div>
+          <dl id="diagnostic">
+            <div><dt>Top of vocabulary</dt><dd id="first-token"></dd></div>
+            <div><dt>Probability of A, B or C</dt><dd id="mass"></dd></div>
+            <div><dt>Best of three</dt><dd id="verdict"></dd></div>
+          </dl>
+          <div id="probabilities"></div>
+          <p class="note">Bars show probabilities renormalized over the three letters.</p>
+          <details class="help"><summary>Across arrangements</summary><dl id="pooled"></dl><p id="aggregate"></p></details>
         </div>
-        <div class="line small"><span>Prompt order</span><span>Share among A, B and C</span></div>
-        <div id="choices"></div>
-        <div id="verdict" aria-live="polite"></div>
-        <aside>
-          <h3>Beyond the three letters</h3>
-          <p id="vocab"></p><p id="first-token"></p>
-        </aside>
-        <div class="line"><h3>Combined judgments</h3><span>Across prompts</span></div>
-        <div id="pooled"></div>
-        <details>
-          <summary>How are these scores calculated?</summary>
-          <p>The bars divide the next-token probability of each letter by the total for A, B and C. They can look decisive even if the model put little probability on these letters.</p>
-          <p>For a combined judgment, each letter’s logit is mapped to its meaning before averaging. The ABC result uses three prompts. The full grid uses nine. Calibration subtracts the matching score with both facts and claim replaced by three dots.</p>
-          <p>The highest-scoring first token tells us how a response could start. The experiment does not generate the rest of the response.</p>
-        </details>
-      </article>
+      </div>
     </section>
-    <section class="aggregate panel">
-      <div class="line"><h2>When A moves out of first place</h2><span id="scope"></span></div>
-      <p id="aggregate-text"></p>
-      <div id="aggregate-bars"></div>
-      <a href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval/blob/main/experiments/layouts.md">Read the study design ↗</a>
+
+    <section id="methods-panel" hidden>
+      <p class="lead">We ask a small model to judge a claim from a short passage. Only the evidence changes within each scenario.</p>
+      <div class="prose">
+        <h2>01 &nbsp; Matched prompts</h2>
+        <p>Each of 24 scenarios has three evidence variants in English and Uzbek. A claim may be supported, refuted or unresolved. Six scenarios each test lookup, quantity, ordering and rules.</p>
+        <p>We rotate the meanings and the letters independently through three cyclic orders apiece. Each case appears in nine arrangements. The same 1,296 prompts go to three model configurations, including two quantizations of the same Qwen checkpoint.</p>
+        <h2>02 &nbsp; Response format</h2>
+        <p>At each step we take the highest-scoring token in the full vocabulary. We stop at an end token or after 24 steps. The inspector quotes the output as a JSON string to preserve spaces and line breaks.</p>
+        <dl>
+          <div><dt>Letter</dt><dd>Only A, B or C after trimming whitespace.</dd></div>
+          <div><dt>Phrase</dt><dd>A whole option in the prompt language, with normalized case, spacing and apostrophes.</dd></div>
+          <div><dt>Other</dt><dd>Any other completed response, including empty replies.</dd></div>
+          <div><dt>Limit</dt><dd>No end token in 24 steps. Always counted as unfinished.</dd></div>
+        </dl>
+        <p>In a separate check we extended the budget to 96 steps for the first Uzbek scenario in each skill with SmolLM2. Of 108 responses, 40 reached an end token. None returned a single letter. <a href="#f01/uz/refuted/smol-q8/ABC/0">Inspect a longer run ↗</a></p>
+        <h2>03 &nbsp; Scoring</h2>
+        <p><strong>Forced</strong> compares only A, B and C at step one. <strong>Strict</strong> requires the complete response to be the correct letter. <strong>Literal</strong> also accepts the correct option written out. <strong>Expanded</strong> also accepts a correct letter followed by a period, a space and its matching option. We added this last check after inspecting generated replies. All use the same denominator, including errors and unfinished responses.</p>
+        <p>The inspector also shows decisions pooled across the three original arrangements, all nine, and all nine after subtracting the corresponding blank-prompt scores. We average logits by meaning before choosing a winner.</p>
+        <h2>04 &nbsp; Limits</h2>
+        <p>These are synthetic, AI-assisted examples with provisional labels awaiting independent bilingual review. Repeated arrangements are correlated. Our paired intervals resample 24 scenario groups. This pilot measures behavior under one prompt template and one decoding policy.</p>
+        <a href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval/blob/main/experiments/responses.md">Reproduce the experiment ↗</a>
+      </div>
     </section>
+    <footer><span>Uzbek × English · SLM Eval</span><a href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval">Source on GitHub ↗</a></footer>
   </main>
-  <footer class="wrap">
-    <p>Research pilot · 24 scenarios · 72 cases per language<br>AI-assisted examples and judgments await independent bilingual review.</p>
-    <a href="https://github.com/RahmatullohToirov/uzbek-english-slm-eval/blob/main/data/README.md">Data card ↗</a>
-  </footer>
-  <noscript>Enable JavaScript to explore the recorded model scores or follow the full results link above.</noscript>
 </body>
 </html>

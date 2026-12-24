@@ -13,6 +13,10 @@ A useful correction identifies the scenario, language and wording, explains the 
 - For a new model, specify a public source, immutable revision, checksum, runtime settings and compatible chat template. Check that A, B and C each encode to one distinct token in the intended response position. Keep model weights and environment files out of Git.
 - Report any prompt tuning or previous exposure to these questions. Compare the same cases and include failure cases. Keep independent evaluation examples separate from development data.
 
+## Change a scoring rule
+
+Keep the reference scores reproducible. Describe any new acceptance rule, give at least one positive example and one counterexample, and say whether you defined it before or after reading the replies. Include exact letter and full-response results separately. Add tests for both languages, changed letter orders and unfinished answers. The [generation protocol](experiments/responses.md) defines the current rules.
+
 ## Local checks
 
 From a clean checkout with Python 3.11 or later, run the following commands.
@@ -23,6 +27,9 @@ python3 -m evaluation.report --output reproduced/pilot
 diff -ru --exclude=raw results reproduced/pilot
 python3 -m evaluation.study
 diff -ru --exclude=raw --exclude=tokens.json experiments/layouts reproduced/layouts
+python3 -m evaluation.responses
+python3 -m evaluation.budget
+diff -ru --exclude=raw experiments/responses reproduced/responses
 python3 -m evaluation.explorer --output reproduced/data.js
 cmp docs/data.js reproduced/data.js
 ```

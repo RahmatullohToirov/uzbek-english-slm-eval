@@ -1,10 +1,15 @@
-"""Exercise the deployed or local study with Chromium at several screen sizes."""
+"""Exercise the published or offline atlas and direct links at several widths."""
 
 import argparse
 from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 LOCAL = (Path(__file__).resolve().parents[1] / "docs/index.html").as_uri()
+
+
+def fits(page):
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
 
 
 def check(page, url, width):
@@ -14,47 +19,98 @@ def check(page, url, width):
     page.on("request", lambda req: requests.append(req.url))
     page.set_viewport_size({"width": width, "height": 960})
     page.goto(url)
+    expect(page.locator("#overview-panel")).to_be_visible()
+    page.evaluate("document.fonts.ready")
     if url == LOCAL:
         assert all(req.startswith("file:") for req in requests)
     requests.clear()
-    expect(page.locator("#claim")).to_contain_text("Guruhdagi")
-    expect(page.locator(".chosen .badge")).to_have_text("A")
-    expect(page.locator("#first-token code")).to_have_text('"Ma"')
-    expect(page.locator("#matrix button")).to_have_count(9)
-    expect(page.locator("#aggregate-text")).to_contain_text("419 times")
-    page.locator('#layout [data-value="BCA"]').click()
-    expect(page.locator(".choice").nth(2)).to_have_class("choice chosen")
+    fits(page)
+    expect(page.locator(".tile")).to_have_count(1296)
+    expect(page.locator(".tile.echo")).to_have_count(467)
+    expect(page.locator(".tile.conflict")).to_have_count(18)
+    expect(page.locator(".band-head").first).to_contain_text("15.4%")
+    page.get_by_role("button", name="Conflict").click()
+    expect(page.locator("#selection-info")).to_contain_text("English 18")
+    expect(page.locator(".tile:not(.muted)")).to_have_count(18)
+    page.locator(".tile.conflict").first.click()
+    expect(page.locator("#verbatim")).to_have_text('"A. True"')
+    expect(page.locator("#outcome")).to_contain_text("Conflict")
     expect(page.locator("#verdict")).to_contain_text("Unknown")
-    page.locator("#rotate").click()
+    expect(page.locator("#expected")).to_contain_text("Expected B")
+    fits(page)
+    page.go_back()
+    expect(page.locator("#overview-panel")).to_be_visible()
+    page.select_option("#metric", "strict")
+    expect(page.locator(".tile.right")).to_have_count(35)
+    page.select_option("#metric", "expanded")
+    expect(page.locator(".tile.right")).to_have_count(208)
+    page.select_option("#metric", "forced")
+    expect(page.locator(".tile.right")).to_have_count(429)
+    if width < 740:
+        page.locator(".map-scroll").first.evaluate("el => el.scrollLeft = 125")
+        page.wait_for_function(
+            "document.querySelectorAll('.map-scroll')[1].scrollLeft === 125"
+        )
+    page.locator(".tile").first.focus()
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("ArrowRight")
+    expect(page.locator(".tile:focus")).to_have_attribute("data-index", "73")
+    expect(page.locator(".tile.paired")).to_have_count(2)
+    page.keyboard.press("Enter")
+    expect(page.locator("#variants")).to_have_value("refuted")
+    expect(page.locator("#matrix button").nth(1)).to_have_attribute(
+        "aria-pressed", "true"
+    )
+    page.select_option("#lang", "uz")
+    page.locator("#matrix button").first.click()
+    page.locator("#long-answer summary").click()
+    expect(page.locator("#long-outcome")).to_contain_text("62 content tokens")
+    page.locator("#reset").click()
+    assert page.url.endswith("#n02/uz/refuted/smol-q8/BCA/0")
+    expect(page.locator("#claim")).to_contain_text("Guruhdagi")
+    expect(page.locator("#first-token")).to_have_text('"Ma"')
+    expect(page.locator("#matrix button")).to_have_count(9)
+    expect(page.locator("#aggregate")).to_contain_text("419 times")
+    expect(page.locator("#verbatim")).to_contain_text("Kichik zalda")
+    expect(page.locator("#verdict")).to_contain_text("Unknown")
+    expect(page.locator("#long-answer")).to_be_hidden()
+    page.locator("#matrix button").nth(4).click()
     expect(page.locator("#verdict")).to_contain_text("Supported")
     page.locator("#matrix button").nth(2).click()
     expect(page.locator("#verdict")).to_contain_text("Refuted")
-    expect(page.locator(".choice").nth(1)).to_have_class("choice chosen")
+    assert not requests, requests
+    page.locator("#overview-link").click()
+    expect(page.locator("#metric")).to_have_value("forced")
+    page.locator("#inspect-link").click()
+    expect(page.locator("#inspect-panel")).to_be_visible()
     page.reload()
     expect(page.locator("#matrix button").nth(2)).to_have_attribute(
         "aria-pressed", "true"
     )
+    page.evaluate("document.fonts.ready")
     requests.clear()
-    page.locator("#lang [data-value=en]").click()
+    page.select_option("#lang", "en")
     expect(page.locator("#claim")).to_contain_text("capacity")
-    page.locator("#variants [data-value=unknown]").click()
+    page.select_option("#variants", "unknown")
     expect(page.locator("#facts")).to_contain_text("at least 25")
     page.locator("#translation-title").click()
     expect(page.locator("#translation")).to_contain_text("kamida 25")
-    page.locator("#next").click()
-    expect(page.locator("#scenario")).to_have_value("n03")
-    page.locator("#prev").click()
-    expect(page.locator("#scenario")).to_have_value("n02")
     page.select_option("#scenario", "r06")
-    page.select_option("#model", "qwen-q4")
-    expect(page.locator("#scope")).to_contain_text("Qwen2.5 0.5B Q4")
-    page.select_option("#model", "qwen-q8")
-    expect(page.locator("#scope")).to_contain_text("Qwen2.5 0.5B Q8")
-    assert page.evaluate("document.body.scrollWidth <= innerWidth")
-    page.locator("#reset").click()
-    expect(page.locator("#model")).to_have_value("smol-q8")
-    expect(page.locator("#scenario")).to_have_value("n02")
-    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    for model in ("qwen-q4", "qwen-q8"):
+        page.select_option("#model", model)
+        assert f"/{model}/" in page.url
+        expect(page.locator("#verbatim")).to_be_visible()
+    fits(page)
+    page.locator("#overview-link").click()
+    expect(page.locator("#comparison tbody tr")).to_have_count(6)
+    expect(page.locator("#model")).to_have_value("qwen-q8")
+    expect(page.locator("#metric")).to_have_value("format")
+    page.locator("#methods-link").click()
+    expect(page.locator("#methods-panel")).to_be_visible()
+    fits(page)
+    page.locator("#methods-panel a").first.click()
+    expect(page.locator("#long-answer")).to_be_visible()
+    fits(page)
     assert not errors, errors
     assert not requests, requests
 

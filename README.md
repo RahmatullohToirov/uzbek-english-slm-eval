@@ -1,23 +1,46 @@
 # Uzbek–English Small Language Model Evaluation
 
 [![Evaluation](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/actions/workflows/evaluation.yml/badge.svg)](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/actions/workflows/evaluation.yml)
-[**Try the answer order explorer**](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [Oʻzbekcha](README.uz.md) · [Data card](data/README.md) · [Pilot results](results/summary.md) · [Follow-up study](experiments/layouts.md)
+[**Open the response atlas**](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [Oʻzbekcha](README.uz.md) · [Data card](data/README.md) · [Results](experiments/responses/summary.md) · [Reproduce](#reproduce-the-report-offline)
 
-**Can two languages get similar accuracy for completely different reasons?** In this pilot, Qwen2.5 0.5B Q8 scored 33.3% in English and 34.7% in Uzbek. Yet it chose the same judgment in just **6 of 72** matched cases. After averaging across answer orders, it classified every English claim as supported and 66 Uzbek claims as unknown.
+**When asked for a single letter, what does a small model actually write?** SmolLM2 360M started all 648 English replies with A, B or C. Only 100 stopped at a single letter. Across SmolLM2 and Qwen Q4, all 42 replies where the letter contradicted the option text said exactly `A. True`. In every one, A meant “Not enough information”.
+
+[![Interactive atlas comparing SmolLM2 responses across English and Uzbek prompts. Each tile opens the underlying prompt, reply and scores.](experiments/atlas.png)](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/)
+
+This research pilot evaluates how small language models respond to changing evidence in Uzbek and English. It uses **24 original scenarios** with paired translations and provisional labels. Three evidence conditions and nine answer arrangements yield 1,296 prompts per model configuration. The atlas contains **3,888 generated replies** across three configurations, plus 108 longer continuations.
+
+## Three results you can inspect
+
+| Observation | Open the evidence |
+|---|---|
+| **A letter can contradict its explanation.** SmolLM2 wrote `A. True` even though A meant “Not enough information” and B meant “True”. SmolLM2 produced 18 such conflicts and Qwen Q4 produced 24. Qwen Q8 produced none. | [SmolLM2 example](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f04/en/supported/smol-q8/CAB/1) · [Qwen Q4 example](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f01/en/supported/qwen-q4/BCA/0) |
+| **A prefix can be ambiguous.** Of 648 Uzbek replies from SmolLM2, 467 copied the start of the user message exactly until the 24-step limit. In a four-scenario check with 96 steps, 40 of 108 replies ended and none consisted of a single letter. | [Compare both budgets](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f01/uz/refuted/smol-q8/ABC/0) |
+| **The scoring rule changes the result.** Qwen2.5 0.5B Q8 gave zero letter-only replies in English. Crediting a correct letter with its matching option text raised accuracy to 32.9%. | [View expanded scoring](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#overview/qwen-q8/expanded) |
+
+The [generation report](experiments/responses/summary.md) separates format compliance, forced-choice accuracy and complete-response accuracy. The expanded rule and longer-budget check are exploratory analyses added after inspecting outputs. [Scoring details](experiments/responses.md) explain what counts and how paired uncertainty is estimated.
+
+## Experiments
+
+| Study | What changes | Evidence |
+|---|---|---|
+| 01 · [Paired inference](results/summary.md) | Change the facts, keep the claim fixed and cycle the three options. | [1,296 first-token measurements](results/raw/) |
+| 02 · [Letter placement](experiments/layouts.md) | Move the letters independently of the meanings. Compare blank-prompt calibration. | [3,888 prompts and 54 controls](experiments/layouts/summary.md) |
+| 03 · [Greedy generation](experiments/responses.md) | Let each model generate from the full vocabulary on the same task prompts. | [Per-prompt replies](experiments/responses/decisions.tsv) · [Budget check](experiments/responses/budget.md) |
+
+These studies reuse scenarios and prompts. The independent unit for the paired bootstrap is a scenario. The 24 scenarios are synthetic and AI-assisted. Their translations and labels await independent bilingual review.
+
+<details>
+<summary><strong>Earlier findings on answer order, quantization and language agreement</strong></summary>
+
+Qwen2.5 0.5B Q8 scored 33.3% in English and 34.7% in Uzbek in the original pilot. Yet it chose the same judgment in only **6 of 72** matched cases. After averaging across answer orders, it classified every English claim as supported and 66 Uzbek claims as unknown.
 
 ![Predicted labels and accuracy for three model configurations on the same English and Uzbek cases](results/accuracy.svg)
 
-The benchmark tests whether a small language model follows changing evidence. Each of 24 original scenarios has one claim, three evidence variants and two languages. Each case is presented in three answer orders. Across three model configurations this yields **1,296 scored prompts**, with 24 scenario groups as the units of the paired analysis.
-
-## Is it the letter A or the first row?
-
-[Move A to the bottom](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#n02/uz/refuted/smol-q8/BCA/0) while the answer meanings stay in place. In the original experiment, A was always first. The follow-up independently rotates letters and meanings, giving nine arrangements of every case.
-
-SmolLM2 ranked A above B and C in **419 of 432 Uzbek prompts** where A was on the second or third row. But when we checked the full vocabulary across all 648 Uzbek prompts, a bare answer letter ranked first just **9 times**. The other 639 had `Ma` as the highest-scoring token. A prefix alone cannot establish the full response.
+[Move A to the bottom](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#n02/uz/refuted/smol-q8/BCA/0) while the answer meanings stay in place. In the original experiment, A was always first. In the follow-up, SmolLM2 ranked A above B and C in 419 of 432 Uzbek prompts where A was on the second or third row. Across all 648 Uzbek arrangements, a bare answer letter ranked first in the full vocabulary just nine times.
 
 ![How often the highest-scoring first token was one of A, B or C in English and Uzbek](experiments/layouts/first-tokens.svg)
 
-The [new study](experiments/layouts.md) includes 3,888 task presentations, of which 1,296 are exact pilot controls, and 54 blank prompts for calibration. The controls reproduced every saved candidate logit. Subtracting the blank scores changed individual judgments, but all six [paired accuracy intervals](experiments/layouts/summary.md) included zero.
+All 1,296 pilot controls reproduced every saved candidate logit. Subtracting blank scores changed individual judgments, but all six [paired accuracy intervals](experiments/layouts/summary.md) included zero.
 
 ## A change of one person
 
@@ -38,11 +61,13 @@ Run `python3 -m evaluation.inspect n02 --prompts` to inspect every input and pre
 - **Quantization changed individual answers.** Qwen Q4 and Q8 disagreed on 7 of 72 Uzbek decisions. The Q4 minus Q8 accuracy difference was −1.4 percentage points with a paired 95% bootstrap interval of −6.9 to +4.2. This pilot cannot establish a reliable accuracy advantage.
 - **Prompt lengths differed.** The Qwen tokenizer used an average of 86.9 tokens for English and 168.4 for Uzbek, including translated instructions and choices. [Full measurements](results/summary.md) include CPU time, peak memory, task breakdowns and paired intervals.
 
-These are failures under one constrained scoring protocol. The results cannot establish general model capability, language proficiency or a free-form hallucination rate. The pilot uses synthetic, AI-assisted examples and provisional labels pending independent bilingual review.
+These measurements describe a particular set of prompts and checkpoints. They cannot establish general language ability or a free-form hallucination rate.
+
+</details>
 
 ## Reproduce the report offline
 
-Python 3.11 or later is sufficient. The saved score files contain three first-token logits per prompt, model file hashes, a protocol digest and measurements. Replay checks the identifiers, complete case coverage, distinct letter tokens and finite scores.
+Python 3.11 or later is sufficient. The saved files include the model hashes, prompt digests, initial scores, generated token IDs and token bytes. Replay checks all 3,888 first-token controls against the previous study and all 108 longer prefixes against the original continuations.
 
 ```bash
 git clone https://github.com/RahmatullohToirov/uzbek-english-slm-eval.git
@@ -51,12 +76,16 @@ python3 -m evaluation.inspect n02
 python3 -m evaluation.report --output reproduced/pilot
 diff -ru --exclude=raw results reproduced/pilot
 python3 -m evaluation.study
+diff -ru --exclude=raw --exclude=tokens.json experiments/layouts reproduced/layouts
+python3 -m evaluation.responses
+python3 -m evaluation.budget
+diff -ru --exclude=raw experiments/responses reproduced/responses
 python3 -m evaluation.explorer --output reproduced/data.js
 cmp docs/data.js reproduced/data.js
 python3 -m unittest discover -s tests -v
 ```
 
-Open `docs/index.html` offline to explore the saved scores. The [follow-up protocol](experiments/layouts.md#fresh-inference) includes separate commands for fresh runs. The pilot’s [per-case table](results/decisions.tsv) and [raw logits](results/raw/) remain available.
+Open `docs/index.html` offline to explore all responses, matched evidence and the original letter scores. No local server or model download is needed.
 
 [GitHub Actions](.github/workflows/evaluation.yml) verifies replay on Python 3.11 and 3.13 and exercises the explorer in Chromium. Timing observations come from the recorded inference run. Replaying them does not benchmark your machine.
 
@@ -70,18 +99,20 @@ The reference run used Python 3.11, Apple silicon, four CPU threads and zero GPU
 | `qwen-q4` | [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67) | Q4_K_M |
 | `smol-q8` | [SmolLM2 360M Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF/tree/593b5a2e04c8f3e4ee880263f93e0bd2901ad47f) | Q8_0 |
 
-Start with one model on macOS or Linux. Use a new output path for each run.
+Start with one model on macOS or Linux. These commands generate responses and reproduce the original three-order pilot. Use a new output path for each run.
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 CMAKE_ARGS="-DGGML_METAL=OFF -DGGML_CUDA=OFF -DGGML_NATIVE=OFF" python -m pip install -r requirements-inference.txt
 python -m evaluation.models smol-q8
+python -m evaluation.generate smol-q8 --output fresh/responses/raw/smol-q8.json
+python -m evaluation.responses --input fresh/responses/raw --models smol-q8 --output fresh/responses
 python -m evaluation.run smol-q8 --output fresh/raw/smol-q8.json
 python -m evaluation.report --input fresh/raw --models smol-q8 --output fresh
 ```
 
-To complete the comparison, run both Qwen configurations and rebuild the report.
+For the full follow-ups see [fresh generation](experiments/responses.md#fresh-inference) and [letter placement](experiments/layouts.md#fresh-inference). To complete the original pilot, run both Qwen configurations and rebuild its report.
 
 ```bash
 python -m evaluation.models qwen-q8 qwen-q4
@@ -90,18 +121,25 @@ python -m evaluation.run qwen-q4 --output fresh/raw/qwen-q4.json
 python -m evaluation.report --input fresh/raw --output fresh
 ```
 
-## How the original pilot works
+## How the experiments fit together
 
 ```mermaid
 flowchart LR
   A[24 scenarios] --> B[Three evidence variants]
   B --> C[English and Uzbek]
-  C --> D[Rotate three choices]
-  D --> E[Score A, B and C]
-  E --> F[Map letters to meanings]
-  F --> G[Average logits per case]
-  G --> H[Compare matched scenarios]
+  C --> D[Three meaning orders]
+  D --> E[Original ABC scores]
+  D --> F[Cross with three letter orders]
+  F --> G[Candidate scores and blank controls]
+  F --> H[Greedy responses]
+  G --> I[Check first-token agreement]
+  H --> I
+  E --> J[Paired scenario analysis]
+  I --> J
 ```
+
+<details>
+<summary><strong>Prompt construction, scoring and cache audit</strong></summary>
 
 The task follows the three-way inference framing used in [XNLI](https://aclanthology.org/D18-1269/). This project supplies its own examples. The [study of option order by Pezeshkpour and Hruschka](https://aclanthology.org/2024.findings-naacl.130/) motivates reporting answer-order sensitivity.
 
@@ -119,8 +157,10 @@ python -m evaluation.audit qwen-q8
 python -m evaluation.audit qwen-q4
 ```
 
+</details>
+
 ## Contributing and citation
 
 The highest priorities are independent review of the Uzbek translations, new scenarios written without access to model predictions and alternative prompts evaluated on a held-out set. [Contribution guidelines](CONTRIBUTING.md) explain how to document ambiguous cases.
 
-The [MIT license](LICENSE) covers the original code and data. Upstream weights retain their own licenses. Cite the benchmark using [CITATION.cff](CITATION.cff) and include the Git revision and model file identifiers.
+The [MIT license](LICENSE) covers the original code and data. Upstream weights retain their own licenses. The atlas uses [Space Grotesk](https://fontsource.org/fonts/space-grotesk) and [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono) with [bundled SIL Open Font Licenses](docs/fonts/). Cite the benchmark using [CITATION.cff](CITATION.cff) and include the Git revision and model file identifiers.

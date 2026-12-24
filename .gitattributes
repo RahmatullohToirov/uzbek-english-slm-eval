@@ -5,3 +5,5 @@ results/accuracy.svg linguist-generated=true
 experiments/layouts/raw/*.json linguist-generated=true
 experiments/layouts/*.tsv linguist-generated=true
 docs/data.js linguist-generated=true
+experiments/responses/raw/*.json linguist-generated=true
+experiments/responses/*.tsv linguist-generated=true

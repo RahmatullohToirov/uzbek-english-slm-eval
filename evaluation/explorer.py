@@ -5,10 +5,12 @@ import json
 import math
 from pathlib import Path
 
+from .budget import MODEL, compare
 from .layouts import LAYOUTS
 from .report import NAMES
+from .responses import STUDY as GENERATIONS, load_runs as response_runs, read_json
 from .study import STUDY, load_runs
-from .tasks import LABELS, OPTIONS, ORDERS, ROOT
+from .tasks import INSTRUCTIONS, LABELS, OPTIONS, ORDERS, ROOT
 
 
 def percentages(scores):
@@ -17,7 +19,28 @@ def percentages(scores):
     return [round(100 * x / total, 5) for x in weights]
 
 
+def reply_fields(reply):
+    return [
+        reply.text,
+        reply.kind,
+        reply.label,
+        reply.length,
+        reply.detail,
+        reply.expanded,
+    ]
+
+
 def build(runs):
+    replies = response_runs(names=runs.keys())
+    extended = {}
+    if MODEL in runs:
+        for _, d in compare(
+            read_json(GENERATIONS / "raw" / f"{MODEL}.json"),
+            read_json(GENERATIONS / "raw/extended" / f"{MODEL}.json"),
+        ):
+            scenario, lang, gold, rotation, layout = d.key
+            path = "/".join([scenario, lang, gold, MODEL, layout, str(rotation)])
+            extended[path] = [d.text, d.kind, d.length]
     tokens = json.loads((STUDY / "tokens.json").read_text(encoding="utf-8"))
     questions = {}
     outputs = {}
@@ -28,6 +51,10 @@ def build(runs):
             key = "/".join(case.key)
             questions[key] = [case.skill, case.facts, case.claim]
             outputs[name][key] = {
+                "replies": [
+                    reply_fields(replies[name][*case.key, v.rotation, v.layout])
+                    for v in result.readings
+                ],
                 "views": [
                     [
                         v.letter,
@@ -40,6 +67,8 @@ def build(runs):
                 "votes": [result.original, result.crossed, result.calibrated],
             }
     return {
+        "extended": extended,
+        "instructions": INSTRUCTIONS,
         "labels": LABELS,
         "options": OPTIONS,
         "layouts": LAYOUTS,
