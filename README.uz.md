@@ -26,7 +26,7 @@ Qwen Q8 javoblarida ikkala guruhda ham ziddiyat aniqlanmadi. Oʻzbekcha javoblar
 
 SmolLM2 va Qwen Q4 modellaridagi 87 ta ziddiyatning barchasida javob aynan `A. True` boʻlgan. Taqqoslash uchun berilgan soʻrovlarda bu ikki modelda ziddiyat kuzatilmadi. Uchala harfning maʼnosi birga oʻzgargani uchun bu natijani faqat A harfi bilan izohlab boʻlmaydi.
 
-Misollar va tarjimalar sunʼiy intellekt yordamida tayyorlangan. Ularni mustaqil mutaxassislar hali tekshirmagan. [Tekshirish boʻyicha qoʻllanma](data/review.md) hamda [noaniq holatlar uchun ikki xil izoh](data/witnesses.tsv) bilan tanishish mumkin.
+Mustaqil mutaxassislar misollar, tarjimalar va javob belgilarini hali tekshirmagan. [Tekshirish boʻyicha qoʻllanma](data/review.md) hamda [noaniq holatlar uchun ikki xil izoh](data/witnesses.tsv) bilan tanishish mumkin.
 
 ## Dastlabki tajribada javoblarni baholash
 
@@ -64,7 +64,7 @@ Har bir misolda javob variantlari uch xil tartibda beriladi. Har bir xulosa bir 
 - Qwen Q8 oʻzbek tilidagi 72 ta misoldan 66 tasida “Maʼlumot yetarli emas” degan xulosaga keldi. Aslida bunday misollar 24 ta edi.
 - Qwen Q4 va Q8 versiyalarining oʻzbekcha javoblari 7 ta misolda farq qildi.
 
-Natijalar kichik sunʼiy toʻplam va bitta soʻrov shakliga tegishli. Matnlar, tarjimalar va javoblar sunʼiy intellekt yordamida tayyorlangan. Ularni ikki tilni biladigan mustaqil mutaxassislar hali tekshirmagan. Dastlabki tajribada modelning uchta variant orasidagi tanlovi baholanadi.
+Natijalar sunʼiy misollardan iborat kichik toʻplam va bitta soʻrov shakliga tegishli. Dastlabki tajribada modelning uchta variant orasidagi tanlovi baholanadi.
 
 ## Model A harfini tanlaydimi yoki birinchi qatorni?
 

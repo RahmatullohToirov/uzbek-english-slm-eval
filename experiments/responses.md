@@ -47,7 +47,7 @@ For phrases we normalize Unicode to NFC, case-fold, collapse whitespace and map 
 
 For a post hoc check, we selected the first scenario ID in each skill, kept every Uzbek evidence variant and arrangement, and reran SmolLM2 Q8 with 96 steps. The 108 longer runs matched every token ID and byte from the 24-step runs through the original stopping point. Forty reached an end token, and none completed with a single letter. The [paired results](responses/budget.md) apply only to this subset. In the [parcel example](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f01/uz/refuted/smol-q8/ABC/0), expand **Compare with 96 steps** to read both replies.
 
-A fixed token budget gives different amounts of text to different tokenizers and languages. One prompt template, greedy decoding and strict text matching also limit interpretation. These synthetic, AI-assisted cases need independent bilingual review. A formatting failure alone says little about reasoning ability.
+A fixed token budget gives different amounts of text to different tokenizers and languages. One prompt template, greedy decoding and strict text matching also limit interpretation. These synthetic cases need independent bilingual review. A formatting failure alone says little about reasoning ability.
 
 ## Replay without model weights
 

@@ -56,7 +56,7 @@ The [generation report](experiments/responses/summary.md) separates format compl
 | 04 · [Replication](experiments/replication.md) | Repeat a fixed comparison on 48 new scenarios. | [3,456 replies](experiments/replication/decisions.tsv) · [Estimates](experiments/replication/summary.md) |
 | 05 · [Numerical boundaries](experiments/thresholds.md) | Keep the amount fixed and vary whether equality counts. | [2,304 measurements](experiments/thresholds/raw/) · [768 decisions](experiments/thresholds/decisions.tsv) |
 
-The first three studies reuse the 24 pilot scenarios. The fourth uses a disjoint set. The fifth uses a separate collection of numerical templates. The paired bootstrap resamples whole scenarios. The examples are synthetic and AI-assisted. Their translations and labels await independent bilingual review.
+The first three studies reuse the 24 pilot scenarios. The fourth uses a disjoint set. The fifth uses a separate collection of numerical templates. The paired bootstrap resamples whole scenarios. The examples are synthetic. Their translations and labels await independent bilingual review.
 
 <details>
 <summary><strong>Earlier findings on answer order, quantization and language agreement</strong></summary>

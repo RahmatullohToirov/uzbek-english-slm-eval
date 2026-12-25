@@ -55,7 +55,7 @@ The export checks coverage, skill and label balance, distinct premises, stable c
 - Each scenario has six related cases. Keep all six together when splitting, sampling or bootstrapping. Splitting randomly by row can leak a claim or its translation.
 - The four skills are lookup, quantity, order and rules. People and objects named differently are distinct. Treat numbers and times as exact unless a bound is explicit. Times refer to the same day. Count all stated changes and assume no additional changes in arithmetic stories.
 - Interpret “only” as a necessary condition. A rule that choir members wear a badge leaves open whether nonmembers wear one. A missing fact alone is insufficient to declare a claim false.
-- The examples, Latin-script Uzbek translations, provisional labels and witness pairs were drafted with AI assistance. No independent bilingual review has been completed. The [review workflow](review.md) supports collecting it separately.
+- The synthetic examples, Latin-script Uzbek translations, provisional labels and witness pairs await independent bilingual review. The [review guide](review.md) explains how to record judgments separately.
 - Synthetic examples can reward overlap, negation cues or recurring story structures. These scores describe the supplied tasks and prompts. They cannot establish general language proficiency or performance on unrestricted text generation.
 
 The original dataset is released under the [MIT license](../LICENSE). Report the cohort, repository revision, scoring protocol and model checkpoint when publishing results. [Citation metadata](../CITATION.cff) is included.
