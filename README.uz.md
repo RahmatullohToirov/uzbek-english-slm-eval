@@ -1,6 +1,6 @@
 # Kichik til modellarini oʻzbek va ingliz tillarida baholash
 
-[Javoblar atlasi](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [English](README.md) · [Misollarni koʻrish](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#dataset) · [JSONL](data/paired.jsonl) · [Yangi natijalar](experiments/replication/summary.md)
+[Javoblar atlasi](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [English](README.md) · [Soʻnggi nashrni yuklab olish](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/releases/latest) · [Misollarni koʻrish](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#dataset) · [JSONL](data/paired.jsonl) · [Yangi natijalar](experiments/replication/summary.md)
 
 [Yangi sinov](experiments/thresholds.md) 16 ta vaziyatdan tuzilgan [256 ta qoʻshimcha misolni](data/thresholds.jsonl) qamrab oladi. Avtobusda 30 nafar yoʻlovchi boʻlsa, “30 tadan ortiq” degan fikr notoʻgʻri, “kamida 30 ta” degan fikr esa toʻgʻri. Son chegaraga teng boʻlganda uchala model konfiguratsiyasi ham har ikki tilda 16 juftlikning birortasida ikkala javobni ham toʻgʻri topa olmadi. [Natijalarni koʻrish](experiments/thresholds/summary.md).
 

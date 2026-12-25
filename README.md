@@ -1,7 +1,7 @@
 # Uzbek–English Small Language Model Evaluation
 
 [![Evaluation](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/actions/workflows/evaluation.yml/badge.svg)](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/actions/workflows/evaluation.yml)
-[**Open the response atlas**](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [Oʻzbekcha](README.uz.md) · [Browse the dataset](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#dataset) · [Replication results](experiments/replication/summary.md) · [Reproduce](#reproduce-the-report-offline)
+[**Open the response atlas**](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [Oʻzbekcha](README.uz.md) · [Browse the dataset](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#dataset) · [Downloads](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/releases/latest) · [Replication results](experiments/replication/summary.md) · [Reproduce](#reproduce-the-report-offline)
 
 **What happens when a model writes `A. True` but A means “Not enough information”?** We found this contradiction in an initial bilingual pilot. Then we froze a comparison and tested it on 48 new scenarios.
 
