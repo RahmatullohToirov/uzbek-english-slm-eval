@@ -370,7 +370,7 @@ function render() {
     else link.removeAttribute("aria-current");
   }
   byId("title").textContent = titles[page];
-  document.title = titles[page] + " · Uzbek–English SLM Eval";
+  document.title = titles[page] + " · " + document.querySelector('meta[property="og:title"]').content;
   document.querySelector(".controls").hidden = page === "methods" || page === "dataset";
   byId("eyebrow").textContent = page === "overview" || page === "inspect" ? "Bilingual inference  /  " + split : "Uzbek × English";
   byId("model").value = selected[3];

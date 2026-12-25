@@ -9,11 +9,12 @@ authors:
     given-names: Rahmatulloh
 repository-code: "https://github.com/RahmatullohToirov/uzbek-english-slm-eval"
 url: "https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/"
-abstract: >-
-  A bilingual natural language inference benchmark with paired English and
-  Uzbek examples. The evaluation compares whole responses, first-token scores,
-  evidence changes and answer arrangements across a pilot and a replication.
 license: MIT
+abstract: >-
+  An evaluation of small language models on paired English and Uzbek
+  reasoning tasks. A pilot and a replication compare answer order,
+  first-token scores and complete replies. A separate study measures how the
+  models handle numerical thresholds.
 keywords:
   - natural language inference
   - Uzbek

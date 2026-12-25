@@ -105,6 +105,7 @@ def check(page, url, width):
     page.on("request", lambda req: requests.append(req.url))
     page.set_viewport_size({"width": width, "height": 960})
     page.goto(url)
+    assert "Uzbek–English Small Language Model Evaluation" in page.title()
     expect(page.locator("#overview-panel")).to_be_visible()
     page.evaluate("document.fonts.ready")
     if url == LOCAL:

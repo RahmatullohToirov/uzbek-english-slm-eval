@@ -3,7 +3,7 @@
 [![Evaluation](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/actions/workflows/evaluation.yml/badge.svg)](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/actions/workflows/evaluation.yml)
 [**Open the response atlas**](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/) · [Oʻzbekcha](README.uz.md) · [Browse the dataset](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#dataset) · [Downloads](https://github.com/RahmatullohToirov/uzbek-english-slm-eval/releases/latest) · [Replication results](experiments/replication/summary.md) · [Reproduce](#reproduce-the-report-offline)
 
-**What happens when a model writes `A. True` but A means “Not enough information”?** We found this contradiction in an initial bilingual pilot. Then we froze a comparison and tested it on 48 new scenarios.
+**What happens when a model writes `A. True` but A means “Not enough information”?** In a follow-up on 48 new scenarios, two model configurations produced **87 conflicting English replies**. Every one said `A. True`. Those configurations produced zero conflicts in the matched controls. [Inspect a conflicting answer](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/#f08/en/supported/smol-q8/CAB/1) or [check how the controls were chosen](#did-the-conflicts-recur).
 
 [![Interactive atlas of SmolLM2 responses in English and Uzbek across four arrangements. Each tile opens a prompt, reply and scores.](experiments/atlas.png)](https://rahmatullohtoirov.github.io/uzbek-english-slm-eval/)
 
