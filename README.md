@@ -16,6 +16,8 @@ The generation studies contain **72 original scenarios** in Uzbek and English. C
 
 [**Download 432 cases as JSONL**](https://raw.githubusercontent.com/RahmatullohToirov/uzbek-english-slm-eval/main/data/paired.jsonl) · [Data card](data/README.md) · [Review workflow](data/review.md) · [Examples for unresolved claims](data/witnesses.tsv)
 
+[Uzbek–English NLI on Hugging Face](https://huggingface.co/datasets/RahmatullohToirov/uzbek-english-nli) includes these cases and a separate set of 1,728 speaking-order examples. [Try a puzzle](https://huggingface.co/spaces/RahmatullohToirov/speaking-order) and remove a clue to see when a claim becomes undecidable. The new examples are separate from the 7,344 replies above.
+
 ## Do the models distinguish “more than” from “at least”?
 
 The bus carried 30 passengers. “More than 30” is false. “At least 30” is true. We evaluated **256 additional bilingual cases** from 16 numerical situations with below, equal, above and uncertain evidence. On the equality pairs, each configuration got **0 of 16 pairs** fully correct in each language. Individual claims can still be right.
